@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sound Stamp</title>
+<meta name="claude:search" content="Landing page of Sound Stamp, an iPhone app that turns a few seconds of voice into a printable round mark that any phone camera can scan and play. Dark page in cream and coral with a large mark picture, three steps, uses, a secret-voice section, printing tips and questions, in Ukrainian and English.">
+<meta name="description" content="Sound Stamp — голос, який можна надрукувати. Запишіть кілька секунд голосу, отримайте мітку, наведіть камеру — і слухайте.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#141310;--bg2:#1d1b17;--ink:#f3ead7;--soft:#b9b0a0;--coral:#e2603f;--line:#33302a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip}
+a{color:var(--coral)}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3{line-height:1.08;margin:0;font-weight:800;letter-spacing:-.01em}
+h2{font-size:clamp(30px,4.4vw,46px)}
+.band{padding-block:clamp(40px,6vw,96px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+[lang=en] .uk,[lang=uk] .en{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="icon" href="icon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;padding-inline:max(5vw,16px);background:rgba(20,19,16,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:12px 0;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:13px;font-family:'Space Grotesk',Inter,sans-serif;font-weight:700;letter-spacing:.02em;color:var(--ink);text-decoration:none;font-size:18px}
+.logo img{width:42px;height:42px;display:block}
+.links{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap;font-size:15px}
+.links a{color:var(--soft);text-decoration:none}.links a:hover{color:var(--ink)}
+#lang{background:none;border:1px solid var(--line);color:var(--ink);border-radius:20px;padding:8px 14px;font:600 14px Inter,sans-serif;min-height:40px;cursor:pointer}
+@media(max-width:720px){.links{display:none}#lang{margin-left:auto}}
+</style>
+<nav><div class="wrap">
+  <a class="logo" href="#top"><img src="logo.png" alt="">Sound Stamp</a>
+  <div class="links">
+    <a href="#how"><span class="uk">Як це працює</span><span class="en">How it works</span></a>
+    <a href="#uses"><span class="uk">Для чого</span><span class="en">Ideas</span></a>
+    <a href="#print"><span class="uk">Друк</span><span class="en">Printing</span></a>
+    <a href="#faq"><span class="uk">Питання</span><span class="en">Questions</span></a>
+  </div>
+  <button id="lang" type="button" aria-label="Мова / Language">EN</button>
+</div></nav>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(40px,6.2vw,72px)}
+.hero p{color:var(--soft);font-size:clamp(17px,1.6vw,20px);max-width:34em;margin:22px 0 30px}
+.store{display:inline-flex;align-items:center;gap:12px;background:var(--ink);color:#141310;border-radius:14px;padding:12px 20px;font-weight:700;text-decoration:none}
+.store svg{width:24px;height:24px}
+.store small{display:block;font-weight:500;font-size:12px;opacity:.7}
+.note{font-size:14px;color:var(--soft);margin-top:14px}
+.disc{position:relative}
+.disc img{width:100%;border-radius:10px;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.disc>span{position:absolute;left:50%;top:calc(100% + 18px);transform:translateX(-50%);white-space:nowrap;background:var(--coral);color:#fff;border-radius:22px;padding:9px 18px;font-weight:700;font-size:15px;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+@media(max-width:820px){.hero{grid-template-columns:1fr}.disc{max-width:520px;margin-bottom:64px}}
+</style>
+<header class="band" id="top"><div class="wrap hero">
+  <div>
+    <h1><span class="uk">Голос, який можна надрукувати</span><span class="en">A voice you can print</span></h1>
+    <p><span class="uk">Запишіть кілька секунд голосу — Sound Stamp перетворить їх на мітку. Надрукуйте її на листівці, вклейте в альбом чи надішліть. Будь-хто наведе камеру — і почує вас.</span><span class="en">Record a few seconds of your voice — Sound Stamp turns them into a mark. Print it on a card, stick it in an album or send it. Anyone points a camera at it — and hears you.</span></p>
+    <a class="store" href="#faq" aria-label="App Store">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg>
+      <span><small><span class="uk">Незабаром в</span><span class="en">Coming soon to the</span></small>App Store</span>
+    </a>
+    <div class="note"><span class="uk">Для iPhone. Читач для Android і браузера — згодом.</span><span class="en">For iPhone. A reader for Android and the browser is coming.</span></div>
+  </div>
+  <div class="disc">
+    <img src="mark.jpg" width="900" height="900" alt="Мітка Sound Stamp: темний квадрат з круглим диском доріжок, кораловим центром і написом SOUND STAMP по колу">
+    <span><span class="uk">≈ 12 с голосу</span><span class="en">≈ 12 s of voice</span></span>
+  </div>
+</div></header>
+
+<style>
+#how{background:var(--bg2)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:40px}
+.step b{display:flex;align-items:center;justify-content:center;width:54px;height:54px;border-radius:50%;background:var(--coral);color:#fff;font-size:24px;margin-bottom:18px}
+.step h3{font-size:22px;margin-bottom:8px}
+.step p{color:var(--soft);margin:0}
+.offline{margin-top:44px;font-size:clamp(20px,2.2vw,26px);font-weight:700}
+.offline em{font-style:normal;color:var(--coral)}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+</style>
+<section class="band" id="how"><div class="wrap">
+  <h2><span class="uk">Як це працює</span><span class="en">How it works</span></h2>
+  <div class="steps">
+    <div class="step"><b>1</b><h3><span class="uk">Запишіть</span><span class="en">Record</span></h3>
+      <p><span class="uk">Голос, сміх чи кілька тактів музики — до ≈15 секунд. Або візьміть шматок з аудіофайлу чи відео.</span><span class="en">A voice, a laugh or a few bars of music — up to ≈15 seconds. Or take a piece of an audio file or a video.</span></p></div>
+    <div class="step"><b>2</b><h3><span class="uk">Надрукуйте чи надішліть</span><span class="en">Print or send</span></h3>
+      <p><span class="uk">Додаток малює мітку: доріжки повторюють гучність вашого голосу, тож кожна мітка своя.</span><span class="en">The app draws the mark: its grooves follow the loudness of your voice, so every mark is one of a kind.</span></p></div>
+    <div class="step"><b>3</b><h3><span class="uk">Наведіть камеру</span><span class="en">Point the camera</span></h3>
+      <p><span class="uk">Будь-хто відкриває Sound Stamp, наводить камеру на мітку — і голос звучить.</span><span class="en">Anyone opens Sound Stamp, points the camera at the mark — and the voice plays.</span></p></div>
+  </div>
+  <p class="offline"><span class="uk">Інтернет не потрібен: <em>звук записаний у самій мітці</em>, а не на сервері.</span><span class="en">No internet needed: <em>the sound is inside the mark itself</em>, not on a server.</span></p>
+</div></section>
+
+<style>
+.uses{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin-top:40px;background:var(--line);border-radius:16px;overflow:hidden}
+.use{background:var(--bg);padding:26px 22px}
+.use h3{font-size:20px;margin-bottom:8px}
+.use p{color:var(--soft);margin:0;font-size:16px}
+@media(max-width:900px){.uses{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.uses{grid-template-columns:1fr}}
+</style>
+<section class="band" id="uses"><div class="wrap">
+  <h2><span class="uk">Голос там, де зазвичай лише текст</span><span class="en">A voice where there is usually only text</span></h2>
+  <div class="uses">
+    <div class="use"><h3><span class="uk">Листівки</span><span class="en">Cards</span></h3><p><span class="uk">Привітання вашим голосом замість підпису ручкою.</span><span class="en">A greeting in your own voice instead of a signature.</span></p></div>
+    <div class="use"><h3><span class="uk">Запрошення</span><span class="en">Invitations</span></h3><p><span class="uk">Весілля, день народження — гості чують запрошення від вас.</span><span class="en">A wedding or a birthday — guests hear the invitation from you.</span></p></div>
+    <div class="use"><h3><span class="uk">Фотоальбоми</span><span class="en">Photo albums</span></h3><p><span class="uk">Тост, сміх, «Так!» — поруч із фото того самого дня.</span><span class="en">A toast, a laugh, a “Yes!” — next to the photo of that day.</span></p></div>
+    <div class="use"><h3><span class="uk">Звуки природи</span><span class="en">Sounds of nature</span></h3><p><span class="uk">Спів птахів у лісі, шум моря чи муркотіння кота — на листівці з подорожі чи в дитячій книжці про тварин.</span><span class="en">Birdsong in the woods, the sea, a cat’s purr — on a travel postcard or in a kids’ book about animals.</span></p></div>
+  </div>
+</div></section>
+
+<style>
+#secret{background:var(--bg2)}
+.split{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.split img{border-radius:10px}
+.split p{color:var(--soft)}
+.lock{position:relative}
+.lock i{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:84px;height:84px;border-radius:50%;background:var(--coral);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+.lock svg{width:36px;height:36px}
+@media(max-width:820px){.split{grid-template-columns:1fr}.lock{max-width:460px}}
+</style>
+<section class="band" id="secret"><div class="wrap split">
+  <div class="lock">
+    <img src="mark-locked.jpg" width="900" height="900" alt="Мітка з паролем: замки біля напису SOUND STAMP на кільці">
+    <i><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3h1a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h1zm2 0h6V7a3 3 0 0 0-6 0v3z"/></svg></i>
+  </div>
+  <div>
+    <h2><span class="uk">Секретний голос</span><span class="en">A secret voice</span></h2>
+    <p><span class="uk">Додайте мітці пароль — і голос почує лише той, хто його знає. Звук шифрується на вашому телефоні, а підпис мітки бачать усі: зробіть його підказкою.</span><span class="en">Add a password to a mark — and only someone who knows it will hear the voice. The sound is encrypted on your phone, and everyone sees the mark’s title: make it a hint.</span></p>
+    <p><span class="uk">Забутий пароль не відновити — це частина таємниці.</span><span class="en">A forgotten password can’t be recovered — that’s part of the secret.</span></p>
+  </div>
+</div></section>
+
+<style>
+.print{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:start}
+.big{font-size:clamp(64px,10vw,128px);font-weight:800;line-height:1;color:var(--coral)}
+.big small{display:block;font-size:18px;color:var(--soft);font-weight:500;margin-top:10px}
+.tips{list-style:none;margin:0;padding:0}
+.tips li{padding:16px 0;border-bottom:1px solid var(--line)}
+.tips b{display:block;font-size:19px}
+.tips span span{color:var(--soft)}
+@media(max-width:760px){.print{grid-template-columns:1fr}}
+</style>
+<section class="band" id="print"><div class="wrap">
+  <h2><span class="uk">Щоб мітка точно зчиталась</span><span class="en">So that a mark always scans</span></h2>
+  <div class="print" style="margin-top:40px">
+    <div class="big">12–15 <span class="uk">см</span><span class="en">cm</span><small><span class="uk">найкращий розмір друку</span><span class="en">the best print size</span></small></div>
+    <ul class="tips">
+      <li><b><span class="uk">Матовий папір</span><span class="en">Matte paper</span></b><span><span class="uk">Глянець дає відблиски, з яких камері важко читати.</span><span class="en">Gloss reflects light, which makes it hard for the camera to read.</span></span></li>
+      <li><b><span class="uk">Рівно, без згинів</span><span class="en">Flat, without folds</span></b><span><span class="uk">Дайте свіжому друку висохнути й покладіть мітку на рівну поверхню.</span><span class="en">Let a fresh print dry and lay the mark on a flat surface.</span></span></li>
+      <li><b><span class="uk">Надсилайте файлом</span><span class="en">Send it as a file</span></b><span><span class="uk">Месенджери стискають фото — і мітка може не зчитатися.</span><span class="en">Messengers compress photos — and the mark may not scan.</span></span></li>
+      <li><b><span class="uk">Рівне світло</span><span class="en">Even light</span></b><span><span class="uk">Без відблисків і тіней; уся мітка з кутовими колами в кадрі.</span><span class="en">No glare or shadows; the whole mark with its corner rings in the frame.</span></span></li>
+    </ul>
+  </div>
+</div></section>
+
+<style>
+#faq{background:var(--bg2)}
+details{border-bottom:1px solid var(--line);padding:18px 0}
+summary{cursor:pointer;font-weight:700;font-size:19px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";color:var(--coral);font-size:24px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--soft);margin:12px 0 0;max-width:60em}
+.faq{margin-top:28px;max-width:900px}
+</style>
+<section class="band" id="faq"><div class="wrap">
+  <h2><span class="uk">Питання</span><span class="en">Questions</span></h2>
+  <div class="faq">
+    <details><summary><span class="uk">Чи потрібен інтернет?</span><span class="en">Do I need the internet?</span></summary>
+      <p><span class="uk">Ні. Звук закодований у самій мітці, тож вона працює і без мережі, і через багато років.</span><span class="en">No. The sound is encoded in the mark itself, so it works offline and years from now.</span></p></details>
+    <details><summary><span class="uk">Скільки секунд вміщає мітка?</span><span class="en">How many seconds fit on a mark?</span></summary>
+      <p><span class="uk">Голос — до ≈15 секунд, музика — до ≈5. Чим коротший запис, тим чистіший звук і тим легше мітку зчитати.</span><span class="en">Voice — up to ≈15 seconds, music — up to ≈5. The shorter the recording, the clearer the sound and the easier the mark scans.</span></p></details>
+    <details><summary><span class="uk">Хто може послухати мою мітку?</span><span class="en">Who can listen to my mark?</span></summary>
+      <p><span class="uk">Кожен, у кого вона є. Для особистого додайте пароль — тоді голос почує лише той, хто його знає.</span><span class="en">Anyone who has it. For something personal, add a password — then only someone who knows it will hear the voice.</span></p></details>
+    <details><summary><span class="uk">Ви збираєте мої записи?</span><span class="en">Do you collect my recordings?</span></summary>
+      <p><span class="uk">Ні. Записи, мітки й паролі не залишають ваш телефон: у Sound Stamp немає акаунтів, серверів і аналітики. Детальніше — у <a href="privacy.html">політиці конфіденційності</a>.</span><span class="en">No. Recordings, marks and passwords never leave your phone: Sound Stamp has no accounts, servers or analytics. More in the <a href="privacy.html">privacy policy</a>.</span></p></details>
+    <details><summary><span class="uk">А якщо в мене Android?</span><span class="en">What if I have Android?</span></summary>
+      <p><span class="uk">Спершу виходить версія для iPhone. Читач міток для Android і для браузера — наступні кроки.</span><span class="en">The iPhone version comes first. A mark reader for Android and for the browser are the next steps.</span></p></details>
+  </div>
+</div></section>
+
+<style>
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;font-size:15px;color:var(--soft)}
+footer a{color:var(--soft)}
+footer .r{margin-left:auto}
+</style>
+<footer class="band" style="padding-block:28px"><div class="wrap">
+  <a class="logo" href="#top"><img src="logo.png" alt="">Sound Stamp</a>
+  <a href="privacy.html"><span class="uk">Конфіденційність</span><span class="en">Privacy</span></a>
+  <a href="terms.html"><span class="uk">Умови використання</span><span class="en">Terms of use</span></a>
+  <span class="r"><span class="uk">Зв’язок:</span><span class="en">Contact:</span> <a href="mailto:app.soundstamp@gmail.com">app.soundstamp@gmail.com</a></span>
+  <span>© 2026 <span class="uk">Іван Ємченко</span><span class="en">Ivan Yemchenko</span></span>
+</div></footer>
+
+<script src="lang.js"></script>
+</body>
+</html>
