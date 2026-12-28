@@ -193,11 +193,14 @@ footer{border-top:1px solid var(--line)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;font-size:15px;color:var(--soft)}
 footer a{color:var(--soft)}
 footer .r{margin-left:auto}
+footer .fl{display:flex;flex-wrap:wrap;gap:10px 24px}
+footer a:not(.logo){text-underline-offset:3px;text-decoration-color:rgba(243,234,215,.35)}
+@media(max-width:720px){footer .wrap{flex-direction:column;align-items:flex-start;gap:18px}footer .r{margin-left:0}footer .logo{margin-bottom:4px}footer.band{padding-bottom:calc(44px + env(safe-area-inset-bottom))!important}}
 </style>
 <footer class="band" style="padding-block:28px"><div class="wrap">
   <a class="logo" href="#top"><img src="logo.png" alt="">Sound Stamp</a>
-  <a href="privacy.html"><span class="uk">Конфіденційність</span><span class="en">Privacy</span></a>
-  <a href="terms.html"><span class="uk">Умови використання</span><span class="en">Terms of use</span></a>
+  <span class="fl"><a href="privacy.html"><span class="uk">Конфіденційність</span><span class="en">Privacy</span></a>
+  <a href="terms.html"><span class="uk">Умови використання</span><span class="en">Terms of use</span></a></span>
   <span class="r"><span class="uk">Зв’язок:</span><span class="en">Contact:</span> <a href="mailto:app.soundstamp@gmail.com">app.soundstamp@gmail.com</a></span>
   <span>© 2026 <span class="uk">Іван Ємченко</span><span class="en">Ivan Yemchenko</span></span>
 </div></footer>
