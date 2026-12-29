@@ -30,7 +30,7 @@ h2{font-size:clamp(30px,4.4vw,46px)}
 <style>
 nav{position:sticky;top:0;z-index:5;padding-inline:max(5vw,16px);background:rgba(20,19,16,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;gap:20px;padding:12px 0;flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:13px;font-family:'Space Grotesk',Inter,sans-serif;font-weight:700;letter-spacing:.02em;color:var(--ink);text-decoration:none;font-size:18px}
+.logo{display:flex;align-items:center;gap:13px;font-family:Inter,sans-serif;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);text-decoration:none;font-size:14px}
 .logo img{width:42px;height:42px;display:block}
 .links{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap;font-size:15px}
 .links a{color:var(--soft);text-decoration:none}.links a:hover{color:var(--ink)}
@@ -38,7 +38,7 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:12px 0;flex-wrap:wrap
 @media(max-width:720px){.links{display:none}#lang{margin-left:auto}}
 </style>
 <nav><div class="wrap">
-  <a class="logo" href="#top"><img src="logo.png" alt="">Sound Stamp</a>
+  <a class="logo" href="#top"><img src="logo.svg" alt="">Sound Stamp</a>
   <div class="links">
     <a href="#how"><span class="uk">Як це працює</span><span class="en">How it works</span></a>
     <a href="#uses"><span class="uk">Для чого</span><span class="en">Ideas</span></a>
@@ -59,7 +59,7 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:12px 0;flex-wrap:wrap
 .disc{position:relative}
 .disc img{width:100%;border-radius:10px;box-shadow:0 30px 80px rgba(0,0,0,.55)}
 .disc>span{position:absolute;left:50%;top:calc(100% + 18px);transform:translateX(-50%);white-space:nowrap;background:var(--coral);color:#fff;border-radius:22px;padding:9px 18px;font-weight:700;font-size:15px;box-shadow:0 8px 24px rgba(0,0,0,.45)}
-@media(max-width:820px){.hero{grid-template-columns:1fr}.disc{max-width:520px;margin-bottom:64px}}
+@media(max-width:820px){.hero{grid-template-columns:1fr}.disc{max-width:520px}}
 </style>
 <header class="band" id="top"><div class="wrap hero">
   <div>
@@ -73,7 +73,6 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:12px 0;flex-wrap:wrap
   </div>
   <div class="disc">
     <img src="mark.jpg" width="900" height="900" alt="Мітка Sound Stamp: темний квадрат з круглим диском доріжок, кораловим центром і написом SOUND STAMP по колу">
-    <span><span class="uk">≈ 12 с голосу</span><span class="en">≈ 12 s of voice</span></span>
   </div>
 </div></header>
 
@@ -125,16 +124,15 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:12px 0;flex-wrap:wrap
 .split p{color:var(--soft)}
 .lock{position:relative}
 .lock i{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:84px;height:84px;border-radius:50%;background:var(--coral);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 30px rgba(0,0,0,.5)}
-.lock svg{width:36px;height:36px}
+.ttl-lock{width:.78em;height:.78em;margin-right:.28em;vertical-align:-.04em}
 @media(max-width:820px){.split{grid-template-columns:1fr}.lock{max-width:460px}}
 </style>
 <section class="band" id="secret"><div class="wrap split">
   <div class="lock">
     <img src="mark-locked.jpg" width="900" height="900" alt="Мітка з паролем: замки біля напису SOUND STAMP на кільці">
-    <i><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3h1a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h1zm2 0h6V7a3 3 0 0 0-6 0v3z"/></svg></i>
   </div>
   <div>
-    <h2><span class="uk">Секретний голос</span><span class="en">A secret voice</span></h2>
+    <h2><svg class="ttl-lock" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3h1a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h1zm2 0h6V7a3 3 0 0 0-6 0v3z"/></svg><span class="uk">Секретний голос</span><span class="en">A secret voice</span></h2>
     <p><span class="uk">Додайте мітці пароль — і голос почує лише той, хто його знає. Звук шифрується на вашому телефоні, а підпис мітки бачать усі: зробіть його підказкою.</span><span class="en">Add a password to a mark — and only someone who knows it will hear the voice. The sound is encrypted on your phone, and everyone sees the mark’s title: make it a hint.</span></p>
     <p><span class="uk">Забутий пароль не відновити — це частина таємниці.</span><span class="en">A forgotten password can’t be recovered — that’s part of the secret.</span></p>
   </div>
@@ -198,11 +196,11 @@ footer a:not(.logo){text-underline-offset:3px;text-decoration-color:rgba(243,234
 @media(max-width:720px){footer .wrap{flex-direction:column;align-items:flex-start;gap:18px}footer .r{margin-left:0}footer .logo{margin-bottom:4px}footer.band{padding-bottom:calc(44px + env(safe-area-inset-bottom))!important}}
 </style>
 <footer class="band" style="padding-block:28px"><div class="wrap">
-  <a class="logo" href="#top"><img src="logo.png" alt="">Sound Stamp</a>
+  <a class="logo" href="#top"><img src="logo.svg" alt="">Sound Stamp</a>
   <span class="fl"><a href="privacy"><span class="uk">Конфіденційність</span><span class="en">Privacy</span></a>
   <a href="terms"><span class="uk">Умови використання</span><span class="en">Terms of use</span></a></span>
   <span class="r"><span class="uk">Зв’язок:</span><span class="en">Contact:</span> <a href="mailto:app.soundstamp@gmail.com">app.soundstamp@gmail.com</a></span>
-  <span>© 2026 <span class="uk">Іван Ємченко</span><span class="en">Ivan Yemchenko</span></span>
+  <span>© 2026 Sound Stamp</span>
 </div></footer>
 
 <script src="lang.js"></script>
