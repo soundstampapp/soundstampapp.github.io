@@ -57,7 +57,8 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:12px 0;flex-wrap:wrap
 .store small{display:block;font-weight:500;font-size:12px;opacity:.7}
 .note{font-size:14px;color:var(--soft);margin-top:14px}
 .disc{position:relative}
-.disc img{width:100%;border-radius:10px;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.disc img{width:100%}
+.disc .cap,.lock .cap{color:var(--soft);font-size:15px;text-align:center;margin:12px 0 0;max-width:none}.cap b{color:var(--ink);font-weight:700}
 .disc>span{position:absolute;left:50%;top:calc(100% + 18px);transform:translateX(-50%);white-space:nowrap;background:var(--coral);color:#fff;border-radius:22px;padding:9px 18px;font-weight:700;font-size:15px;box-shadow:0 8px 24px rgba(0,0,0,.45)}
 @media(max-width:820px){.hero{grid-template-columns:1fr}.disc{max-width:520px}}
 </style>
@@ -72,7 +73,9 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:12px 0;flex-wrap:wrap
     <div class="note"><span class="uk">Для iPhone. Читач для Android і браузера — згодом.</span><span class="en">For iPhone. A reader for Android and the browser is coming.</span></div>
   </div>
   <div class="disc">
-    <img src="mark.jpg" width="900" height="900" alt="Мітка Sound Stamp: темний квадрат з круглим диском доріжок, кораловим центром і написом SOUND STAMP по колу">
+    <img class="uk" src="mark-uk.jpg" width="1400" height="1400" alt="Мітка Sound Stamp з голосовим привітанням українською">
+    <img class="en" src="mark-en.jpg" width="1400" height="1400" alt="A Sound Stamp mark with a spoken greeting in English">
+    <p class="cap"><span class="uk">Справжня мітка: відскануйте її камерою Sound Stamp</span><span class="en">A real mark: scan it with the Sound Stamp camera</span></p>
   </div>
 </div></header>
 
@@ -120,7 +123,7 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:12px 0;flex-wrap:wrap
 <style>
 #secret{background:var(--bg2)}
 .split{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
-.split img{border-radius:10px}
+.split img{width:100%}
 .split p{color:var(--soft)}
 .lock{position:relative}
 .lock i{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:84px;height:84px;border-radius:50%;background:var(--coral);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 30px rgba(0,0,0,.5)}
@@ -129,7 +132,9 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:12px 0;flex-wrap:wrap
 </style>
 <section class="band" id="secret"><div class="wrap split">
   <div class="lock">
-    <img src="mark-locked.jpg" width="900" height="900" alt="Мітка з паролем: замки біля напису SOUND STAMP на кільці">
+    <img class="uk" src="mark-locked-uk.jpg" width="1400" height="1400" loading="lazy" alt="Мітка з паролем: замки біля напису SOUND STAMP на кільці">
+    <img class="en" src="mark-locked-en.jpg" width="1400" height="1400" loading="lazy" alt="A mark with a password: locks next to SOUND STAMP on the ring">
+    <p class="cap"><span class="uk">Спробуйте: пароль — <b>stamp</b></span><span class="en">Try it: the password is <b>stamp</b></span></p>
   </div>
   <div>
     <h2><svg class="ttl-lock" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3h1a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h1zm2 0h6V7a3 3 0 0 0-6 0v3z"/></svg><span class="uk">Секретний голос</span><span class="en">A secret voice</span></h2>
