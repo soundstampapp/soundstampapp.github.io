@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="uk" data-uk="Ліцензії" data-en="Licenses">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sound Stamp — Ліцензії</title>
+<meta name="claude:search" content="Open-source licences of the Sound Stamp website and iPhone app: Lyra and LiteRT by Google (Apache 2.0), the Inter font (SIL OFL 1.1).">
+<link href="fonts/fonts.css" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#141310;--ink:#f3ead7;--soft:#b9b0a0;--coral:#e2603f;--line:#33302a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Inter,system-ui,-apple-system,sans-serif}
+a{color:var(--coral)}
+[lang=en] .uk,[lang=uk] .en{display:none}
+main{max-width:760px;margin:0 auto;padding:0 max(5vw,16px) 56px}
+h1{font-size:clamp(32px,5vw,44px);line-height:1.08;margin:40px 0 6px}
+h2{font-size:21px;margin:34px 0 8px}
+h3{font-size:17px;margin:22px 0 4px}
+p,li{color:var(--soft)} strong{color:var(--ink)}
+.date{font-size:15px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-inline:max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;padding-inline:max(5vw,16px);background:rgba(20,19,16,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:12px 0;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:13px;font-family:Inter,sans-serif;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);text-decoration:none;font-size:14px}
+.logo img{width:42px;height:42px;display:block}
+.links{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap;font-size:15px}
+.links a{color:var(--soft);text-decoration:none}.links a:hover{color:var(--ink)}
+#lang{background:none;border:1px solid var(--line);color:var(--ink);border-radius:20px;padding:8px 14px;font:600 14px Inter,sans-serif;min-height:40px;cursor:pointer}
+@media(max-width:720px){.links{display:none}#lang{margin-left:auto}}
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;font-size:15px;color:var(--soft)}
+footer a{color:var(--soft)}
+footer .r{margin-left:auto}
+footer .fl{display:flex;flex-wrap:wrap;gap:10px 24px}
+footer a:not(.logo){text-underline-offset:3px;text-decoration-color:rgba(243,234,215,.35)}
+@media(max-width:720px){footer .wrap{flex-direction:column;align-items:flex-start;gap:18px}footer .r{margin-left:0}footer .logo{margin-bottom:4px}footer.band{padding-bottom:calc(44px + env(safe-area-inset-bottom))!important}}
+</style>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="icon" href="icon.png" type="image/png" sizes="128x128">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+.scanbtn{display:none;align-items:center;gap:7px;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:20px;padding:8px 13px;font:600 14px Inter,sans-serif;min-height:40px}.scanbtn svg{width:18px;height:18px}
+@media(max-width:720px){.scanbtn{display:inline-flex;margin-left:auto}.scanbtn+#lang{margin-left:0}}
+@media(max-width:720px){nav .wrap{flex-wrap:nowrap;gap:8px}.logo{gap:10px;letter-spacing:.12em;font-size:13px;white-space:nowrap}.logo img{width:38px;height:38px}.scanbtn{padding:8px 11px}}
+@media(max-width:370px){.scanbtn .uk,.scanbtn .en{display:none!important}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="./"><img src="logo.svg" alt="">Sound Stamp</a>
+  <div class="links">
+    <a href="./#how"><span class="uk">Як це працює</span><span class="en">How it works</span></a>
+    <a href="./#uses"><span class="uk">Для чого</span><span class="en">Ideas</span></a>
+    <a href="./#print"><span class="uk">Друк</span><span class="en">Printing</span></a>
+    <a href="./#faq"><span class="uk">Питання</span><span class="en">Questions</span></a>
+    <a href="scan"><span class="uk">Зчитати мітку</span><span class="en">Read a mark</span></a>
+  </div>
+  <a class="scanbtn" href="scan" aria-label="Зчитати мітку / Read a mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5h3M17 5h3v3M20 16v3h-3M7 19H4v-3"/><circle cx="12" cy="12" r="3.5"/></svg><span class="uk">Зчитати</span><span class="en">Read</span></a>
+  <button id="lang" type="button" aria-label="Мова / Language">EN</button>
+</div></nav>
+<main>
+<h1><span class="uk">Ліцензії</span><span class="en">Licenses</span></h1>
+<p><span class="uk">Sound Stamp спирається на відкриті компоненти. Дякуємо їхнім авторам.</span><span class="en">Sound Stamp is built on open-source components. Thanks to their authors.</span></p>
+<h2><span class="uk">На цьому сайті</span><span class="en">On this website</span></h2>
+<h3>Lyra</h3>
+<p><span class="uk">Кодек голосу Google: на сторінці <a href="scan">«Зчитати»</a> ним грає голос із міток. © Google LLC, <a href="LICENSE-lyra.txt">Apache License 2.0</a>, <a href="https://github.com/google/lyra">github.com/google/lyra</a>.</span><span class="en">Google’s voice codec: it plays the voice from marks on the <a href="scan">Read</a> page. © Google LLC, <a href="LICENSE-lyra.txt">Apache License 2.0</a>, <a href="https://github.com/google/lyra">github.com/google/lyra</a>.</span></p>
+<p><span class="uk">Зміни: модель декодера (lyragan) і кодові книги перетворено у формат для браузера (lyragan.json, lyragan.bin, lyra_codebooks.bin) і виконано власним кодом JavaScript; сама модель не змінювалась.</span><span class="en">Changes: the decoder model (lyragan) and the codebooks were converted to a format for the browser (lyragan.json, lyragan.bin, lyra_codebooks.bin) and run by our own JavaScript code; the model itself is unchanged.</span></p>
+<h3>Inter</h3>
+<p><span class="uk">Шрифт сайту. © The Inter Project Authors, <a href="fonts/LICENSE-inter.txt">SIL Open Font License 1.1</a>, <a href="https://github.com/rsms/inter">github.com/rsms/inter</a>. Шрифт завантажується з нашого сайту, а не зі сторонніх серверів.</span><span class="en">The website’s typeface. © The Inter Project Authors, <a href="fonts/LICENSE-inter.txt">SIL Open Font License 1.1</a>, <a href="https://github.com/rsms/inter">github.com/rsms/inter</a>. The font is served from our own site, not from third-party servers.</span></p>
+<h2><span class="uk">У застосунку</span><span class="en">In the app</span></h2>
+<h3>Lyra</h3>
+<p><span class="uk">Кодек голосу (режим «Голос»). © Google LLC, <a href="LICENSE-lyra.txt">Apache License 2.0</a>.</span><span class="en">Voice codec (the Voice mode). © Google LLC, <a href="LICENSE-lyra.txt">Apache License 2.0</a>.</span></p>
+<h3>LiteRT (TensorFlow Lite)</h3>
+<p><span class="uk">Запуск нейромереж Lyra на телефоні. © The TensorFlow Authors, Google LLC, <a href="LICENSE-lyra.txt">Apache License 2.0</a>, <a href="https://github.com/google-ai-edge/LiteRT">github.com/google-ai-edge/LiteRT</a>.</span><span class="en">Runs the Lyra neural networks on the phone. © The TensorFlow Authors, Google LLC, <a href="LICENSE-lyra.txt">Apache License 2.0</a>, <a href="https://github.com/google-ai-edge/LiteRT">github.com/google-ai-edge/LiteRT</a>.</span></p>
+<p><span class="uk">Музику й звуки застосунок кодує вбудованими в iOS кодеками (Opus, AAC). Перелік ліцензій є і в самому застосунку: Налаштування → Ліцензії.</span><span class="en">Music and sounds are encoded with the codecs built into iOS (Opus, AAC). The list of licences is also in the app: Settings → Licenses.</span></p>
+</main>
+<footer class="band" style="padding-block:28px"><div class="wrap">
+  <a class="logo" href="./"><img src="logo.svg" alt="">Sound Stamp</a>
+  <span class="fl"><a href="privacy"><span class="uk">Конфіденційність</span><span class="en">Privacy</span></a>
+  <a href="terms"><span class="uk">Умови використання</span><span class="en">Terms of use</span></a>
+  <a href="licenses"><span class="uk">Ліцензії</span><span class="en">Licenses</span></a></span>
+  <span class="r"><span class="uk">Зв’язок:</span><span class="en">Contact:</span> <a href="mailto:app.soundstamp@gmail.com">app.soundstamp@gmail.com</a></span>
+  <span>© 2026 Sound Stamp</span> <span class="ver" style="opacity:.5;font-size:12px">v2026-12-30 15:15</span>
+</div></footer>
+<script src="lang.js"></script>
+</body>
+</html>
