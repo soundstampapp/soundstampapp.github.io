@@ -168,7 +168,7 @@ function payloadDecode(data) {
     }
     if (i + 4 > data.length) return null;
     if (u32(data, i) !== crc32(data, i)) return null;
-    return { codec, sr, kbps, recorded, title, packets, locked, sealed, bytes: i + 4 };
+    return { codec, sr, kbps, recorded, title, packets, locked, sealed, aad: data.slice(0, 11 + tl), bytes: i + 4 };
   } catch (e) { return null; }
 }
 
@@ -705,11 +705,39 @@ function describe(p) {
 }
 
 // gray: Uint8Array (w*h). Returns {payload, info, quad} or {newer:true} or null.
+// Lens barrel distortion (wide phone cameras, e.g. old Android): build an image where
+// ideal point p is sampled at c + (p-c)*(1 + k*r^2), r normalised by the half-diagonal.
+function undistort(g, k) {
+  const w = g.w, h = g.h, cx = w / 2, cy = h / 2, R = Math.hypot(cx, cy), out = new Uint8Array(w * h);
+  for (let y = 0; y < h; y++) {
+    const dy = (y - cy) / R;
+    for (let x = 0; x < w; x++) {
+      const dx = (x - cx) / R, f = 1 + k * (dx * dx + dy * dy);
+      out[y * w + x] = g.at(cx + dx * f * R, cy + dy * f * R) + 0.5;
+    }
+  }
+  return new Gray(out, w, h);
+}
+function undistortPoint(g, k, [x, y]) {  // inverse of the mapping above (fixed point)
+  const cx = g.w / 2, cy = g.h / 2, R = Math.hypot(cx, cy);
+  const ux = (x - cx) / R, uy = (y - cy) / R; let px = ux, py = uy;
+  for (let i = 0; i < 8; i++) { const f = 1 + k * (px * px + py * py); px = ux / f; py = uy / f; }
+  return [cx + px * R, cy + py * R];
+}
+const LENS_K = [0.03, 0.015];
+
 function readMark(gray, w, h, opts = {}) {
   const g = new Gray(gray, w, h);
   const quads = opts.quads || findQuads(g);
   if (!quads.length) return null;
-  const p = decode(g, quads, opts);
+  let p = decode(g, quads, opts);
+  if (!p && opts.lens !== false) {
+    for (const k of LENS_K) {
+      const gu = undistort(g, k);
+      p = decode(gu, quads.map(q => q.map(pt => undistortPoint(g, k, pt))), opts);
+      if (p) { p.lens = k; break; }
+    }
+  }
   if (!p) return null;
   if (p.newer) return { newer: true };
   return { payload: p, info: describe(p), H: p.H };
