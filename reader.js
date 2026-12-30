@@ -693,6 +693,30 @@ function orderQuad(q) {
   return [0, 1, 2, 3].map(i => sorted[(start + i) % 4]);
 }
 
+// ---------------- Live guidance ----------------
+// For the live camera: find the mark on a small frame (a few ms), confirm it by its corner circles and say
+// what to fix before a photo is worth reading. Sizes are relative to the frame's short side.
+const GUIDE = { minSide: 0.45, maxSide: 0.8, edge: 0.03, center: 0.12, tilt: 0.12, dark: 70 };
+function guide(gray, w, h) {
+  const g = new Gray(gray, w, h);
+  for (const q of findQuads(g, 320)) {
+    if (!tryQuad(g, q, 'blob') && !tryQuad(g, shrink(q, MARGIN), 'blob')) continue;
+    const S = Math.min(w, h), sides = q.map((p, i) => Math.hypot(p[0] - q[(i + 1) % 4][0], p[1] - q[(i + 1) % 4][1]));
+    const side = sides.reduce((a, b) => a + b) / 4 / S;
+    const cx = q.reduce((a, p) => a + p[0], 0) / 4, cy = q.reduce((a, p) => a + p[1], 0) / 4;
+    const off = Math.hypot(cx - w / 2, cy - h / 2) / S;
+    const edge = Math.min(...q.map(([x, y]) => Math.min(x, y, w - 1 - x, h - 1 - y))) / S;
+    const tilt = Math.max(Math.abs(sides[0] - sides[2]) / Math.max(sides[0], sides[2]), Math.abs(sides[1] - sides[3]) / Math.max(sides[1], sides[3]));
+    const H = perspective(UNIT, q), pts = [];
+    for (let a = 1; a < 16; a++) for (let b = 1; b < 16; b++) pts.push(a / 16, b / 16);
+    const light = percentile(Array.from(sample(g, H, pts)), 90);
+    const hint = light < GUIDE.dark ? 'dark' : side < GUIDE.minSide ? 'closer' : (side > GUIDE.maxSide || edge < GUIDE.edge) ? 'further'
+      : off > GUIDE.center ? 'center' : tilt > GUIDE.tilt ? 'tilt' : 'ok';
+    return { found: true, quad: q, hint, side, off, edge, tilt, light };
+  }
+  return { found: false, hint: 'none' };
+}
+
 // ---------------- Public ----------------
 const CODEC_NAMES = { 1: 'Opus', 2: 'AAC', 3: 'Lyra', 4: 'Codec 2' };
 function describe(p) {
@@ -749,7 +773,7 @@ function toGray(rgba, w, h) {  // from canvas ImageData (same weights as cv2 RGB
   return g;
 }
 
-const SoundStampReader = { readMark, toGray, findQuads: (d, w, h) => findQuads(new Gray(d, w, h)),
+const SoundStampReader = { readMark, guide, toGray, findQuads: (d, w, h) => findQuads(new Gray(d, w, h)),
   decode: (d, w, h, quads, opts) => decode(new Gray(d, w, h), quads, opts), payloadDecode, level, rsDecode, whiten, apply };
 if (typeof module !== 'undefined') module.exports = SoundStampReader;
 if (typeof window !== "undefined") window.SoundStampReader = SoundStampReader;
