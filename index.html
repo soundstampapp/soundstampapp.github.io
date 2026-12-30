@@ -34,6 +34,7 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:12px 0;flex-wrap:wrap
 .logo img{width:42px;height:42px;display:block}
 .links{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap;font-size:15px}
 .links a{color:var(--soft);text-decoration:none}.links a:hover{color:var(--ink)}
+.links a.read{color:var(--coral);font-weight:600}.links a.read:hover{color:#f07a5a}
 #lang{background:none;border:1px solid var(--line);color:var(--ink);border-radius:20px;padding:8px 14px;font:600 14px Inter,sans-serif;min-height:40px;cursor:pointer}
 @media(max-width:720px){.links{display:none}#lang{margin-left:auto}}
 </style>
@@ -44,7 +45,7 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:12px 0;flex-wrap:wrap
     <a href="#uses"><span class="uk">Для чого</span><span class="en">Ideas</span></a>
     <a href="#print"><span class="uk">Друк</span><span class="en">Printing</span></a>
     <a href="#faq"><span class="uk">Питання</span><span class="en">Questions</span></a>
-    <a href="scan"><span class="uk">Зчитати мітку</span><span class="en">Read a mark</span></a>
+    <a class="read" href="scan"><span class="uk">Зчитати мітку</span><span class="en">Read a mark</span></a>
   </div>
   <a class="scanbtn" href="scan" aria-label="Зчитати мітку / Read a mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5h3M17 5h3v3M20 16v3h-3M7 19H4v-3"/><circle cx="12" cy="12" r="3.5"/></svg><span class="uk">Зчитати</span><span class="en">Read</span></a>
   <button id="lang" type="button" aria-label="Мова / Language">EN</button>
@@ -210,12 +211,12 @@ footer a:not(.logo){text-underline-offset:3px;text-decoration-color:rgba(243,234
   <a href="terms"><span class="uk">Умови використання</span><span class="en">Terms of use</span></a>
   <a href="licenses"><span class="uk">Ліцензії</span><span class="en">Licenses</span></a></span>
   <span class="r"><span class="uk">Зв’язок:</span><span class="en">Contact:</span> <a href="mailto:app.soundstamp@gmail.com">app.soundstamp@gmail.com</a></span>
-  <span>© 2026 Sound Stamp</span> <span class="ver" style="opacity:.5;font-size:12px">v2026-12-30 15:15</span>
+  <span>© 2026 Sound Stamp</span> <span class="ver" style="opacity:.5;font-size:12px">v2026-12-30 17:30</span>
 </div></footer>
 
 <script src="lang.js"></script>
 <style>
-.scanbtn{display:none;align-items:center;gap:7px;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:20px;padding:8px 13px;font:600 14px Inter,sans-serif;min-height:40px}.scanbtn svg{width:18px;height:18px}
+.scanbtn{display:none;align-items:center;gap:7px;color:var(--coral);text-decoration:none;border:1px solid rgba(226,96,63,.6);border-radius:20px;padding:8px 13px;font:600 14px Inter,sans-serif;min-height:40px}.scanbtn svg{width:18px;height:18px}
 @media(max-width:720px){.scanbtn{display:inline-flex;margin-left:auto}.scanbtn+#lang{margin-left:0}}
 @media(max-width:720px){nav .wrap{flex-wrap:nowrap;gap:8px}.logo{gap:10px;letter-spacing:.12em;font-size:13px;white-space:nowrap}.logo img{width:38px;height:38px}.scanbtn{padding:8px 11px}}
 @media(max-width:370px){.scanbtn .uk,.scanbtn .en{display:none!important}}
