@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="uk" data-uk="Зчитати мітку" data-en="Scan a mark">
+<html lang="uk" data-uk="Зчитати мітку" data-en="Scan a stamp">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sound Stamp — Зчитати мітку</title>
-<meta name="claude:search" content="Scan a Sound Stamp mark in the browser with the phone camera or a photo: shows the caption, length and type of the sound stored in the mark. Everything runs on the device.">
+<meta name="claude:search" content="Scan a Sound Stamp in the browser with the phone camera or a photo: shows the caption, length and type of the sound stored in the stamp. Everything runs on the device.">
 <link href="fonts/fonts.css" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#141310;--ink:#f3ead7;--soft:#b9b0a0;--coral:#e2603f;--line:#33302a}
@@ -88,18 +88,18 @@ footer a:not(.logo){text-underline-offset:3px;text-decoration-color:rgba(243,234
     <a href="./#uses"><span class="uk">Для чого</span><span class="en">Ideas</span></a>
     <a href="./#print"><span class="uk">Друк</span><span class="en">Printing</span></a>
     <a href="./#faq"><span class="uk">Питання</span><span class="en">Questions</span></a>
-    <a class="read" href="scan"><span class="uk">Зчитати мітку</span><span class="en">Scan a mark</span></a>
+    <a class="read" href="scan"><span class="uk">Зчитати мітку</span><span class="en">Scan a stamp</span></a>
   </div>
-  <a class="scanbtn" href="scan" aria-label="Зчитати мітку / Scan a mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5h3M17 5h3v3M20 16v3h-3M7 19H4v-3"/><circle cx="12" cy="12" r="3.5"/></svg><span class="uk">Зчитати</span><span class="en">Scan</span></a>
+  <a class="scanbtn" href="scan" aria-label="Зчитати мітку / Scan a stamp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5h3M17 5h3v3M20 16v3h-3M7 19H4v-3"/><circle cx="12" cy="12" r="3.5"/></svg><span class="uk">Зчитати</span><span class="en">Scan</span></a>
   <button id="lang" type="button" aria-label="Мова / Language">EN</button>
 </div></nav>
 <main>
-<h1><span class="uk">Зчитати мітку</span><span class="en">Scan a mark</span></h1>
-<p class="lead"><span class="uk">Наведіть камеру на мітку Sound Stamp, сфотографуйте її або виберіть фото — і послухайте, що в ній записано.</span><span class="en">Point the camera at a Sound Stamp mark, take a photo or choose one — and hear what it holds.</span></p>
-<p class="note"><span class="uk">Усе відбувається на вашому пристрої: фото й пароль нікуди не надсилаються. Зробити власну мітку можна в застосунку Sound Stamp для iPhone.</span><span class="en">Everything happens on your device: the photo and the password are not sent anywhere. To make your own mark, use the Sound Stamp app for iPhone.</span></p>
+<h1><span class="uk">Зчитати мітку</span><span class="en">Scan a stamp</span></h1>
+<p class="lead"><span class="uk">Наведіть камеру на мітку Sound Stamp, сфотографуйте її або виберіть фото — і послухайте, що в ній записано.</span><span class="en">Point the camera at a Sound Stamp, take a photo or choose one — and hear what it holds.</span></p>
+<p class="note"><span class="uk">Усе відбувається на вашому пристрої: фото й пароль нікуди не надсилаються. Зробити власну мітку можна в застосунку Sound Stamp для iPhone.</span><span class="en">Everything happens on your device: the photo and the password are not sent anywhere. To make your own stamp, use the Sound Stamp app for iPhone.</span></p>
 <div class="acts">
   <button class="btn p" id="startCam" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5h3M17 5h3v3M20 16v3h-3M7 19H4v-3"/><circle cx="12" cy="12" r="3.5"/></svg><span class="uk">Навести камеру</span><span class="en">Point the camera</span></button>
-  <label class="btn s" for="photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span class="uk">Сфотографувати мітку</span><span class="en">Take a photo of the mark</span></label>
+  <label class="btn s" for="photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span class="uk">Сфотографувати мітку</span><span class="en">Take a photo of the stamp</span></label>
   <input id="photo" type="file" accept="image/*" capture="environment" hidden>
   <label class="btn s" for="file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-8 8"/></svg><span class="uk">Вибрати з галереї</span><span class="en">Choose from the gallery</span></label>
   <input id="file" type="file" accept="image/*" hidden>
@@ -107,7 +107,7 @@ footer a:not(.logo){text-underline-offset:3px;text-decoration-color:rgba(243,234
 <div id="cam">
   <video id="video" playsinline muted></video>
   <canvas id="overlay"></canvas>
-  <div class="hint" id="hint"><span class="uk">Наведіть на мітку</span><span class="en">Point at a mark</span></div>
+  <div class="hint" id="hint"><span class="uk">Наведіть на мітку</span><span class="en">Point at a stamp</span></div>
   <div class="diag" id="diag"></div>
   <div class="slow" id="slowNote" hidden><span class="uk">Телефон не з найшвидших — читання може тривати до хвилини</span><span class="en">This phone isn't the fastest — reading can take up to a minute</span></div>
   <div class="bar">
@@ -118,10 +118,10 @@ footer a:not(.logo){text-underline-offset:3px;text-decoration-color:rgba(243,234
 <div id="res" aria-live="polite"></div>
 <h2><span class="uk">Поради</span><span class="en">Tips</span></h2>
 <ul>
-  <li><span class="uk">Уся мітка з чотирма кутовими колами має бути в кадрі.</span><span class="en">Keep the whole mark, all four corner circles, in the frame.</span></li>
-  <li><span class="uk">Рівне світло без відблисків; тримайте телефон рівно над міткою.</span><span class="en">Even light without glare; hold the phone straight above the mark.</span></li>
-  <li><span class="uk">Найшвидше читає на сучасних телефонах. На моделях, яким 5 і більше років, прочитати мітку може тривати до хвилини, а підготувати голос — ще кілька десятків секунд. Найкраще мітки читає застосунок Sound Stamp.</span><span class="en">Recent phones read fastest. On models five or more years old, reading a mark can take up to a minute, and preparing the voice a few dozen seconds more. The Sound Stamp app reads marks best.</span></li>
-  <li><span class="uk">Якщо камера не фокусується зблизька, відсуньте телефон далі або наблизьте камерою: мітка може займати лише частину кадру.</span><span class="en">If the camera won't focus up close, move the phone back or zoom in: the mark may fill just part of the frame.</span></li>
+  <li><span class="uk">Уся мітка з чотирма кутовими колами має бути в кадрі.</span><span class="en">Keep the whole stamp, all four corner circles, in the frame.</span></li>
+  <li><span class="uk">Рівне світло без відблисків; тримайте телефон рівно над міткою.</span><span class="en">Even light without glare; hold the phone straight above the stamp.</span></li>
+  <li><span class="uk">Найшвидше читає на сучасних телефонах. На моделях, яким 5 і більше років, прочитати мітку може тривати до хвилини, а підготувати голос — ще кілька десятків секунд. Найкраще мітки читає застосунок Sound Stamp.</span><span class="en">Recent phones read fastest. On models five or more years old, reading a stamp can take up to a minute, and preparing the voice a few dozen seconds more. The Sound Stamp app reads stamps best.</span></li>
+  <li><span class="uk">Якщо камера не фокусується зблизька, відсуньте телефон далі або наблизьте камерою: мітка може займати лише частину кадру.</span><span class="en">If the camera won't focus up close, move the phone back or zoom in: the stamp may fill just part of the frame.</span></li>
 </ul>
 </main>
 <footer class="band" style="padding-block:28px"><div class="wrap">
@@ -130,7 +130,7 @@ footer a:not(.logo){text-underline-offset:3px;text-decoration-color:rgba(243,234
   <a href="terms"><span class="uk">Умови використання</span><span class="en">Terms of use</span></a>
   <a href="licenses"><span class="uk">Ліцензії</span><span class="en">Licenses</span></a></span>
   <span class="r"><span class="uk">Зв’язок:</span><span class="en">Contact:</span> <a href="mailto:app.soundstamp@gmail.com">app.soundstamp@gmail.com</a></span>
-  <span>© 2026 Sound Stamp</span> <span class="ver" style="opacity:.5;font-size:12px">v2026-12-30 17:45</span>
+  <span>© 2026 Sound Stamp</span> <span class="ver" style="opacity:.5;font-size:12px">v2026-12-30 18:00</span>
 </div></footer>
 <script src="lang.js"></script>
 <script src="reader.js?v=20261230-1500"></script>
@@ -188,14 +188,14 @@ footer a:not(.logo){text-underline-offset:3px;text-decoration-color:rgba(243,234
       return;
     }
     if (!r.out) {
-      box.innerHTML = `<h2>✕ ${T('Не вдалося прочитати', 'Could not read the mark')}</h2>
-        <ul><li>${T('Перевірте, що в кадрі вся мітка з чотирма кутовими колами.', 'Make sure the whole mark with all four corner circles is in the frame.')}</li>
+      box.innerHTML = `<h2>✕ ${T('Не вдалося прочитати', 'Could not read the stamp')}</h2>
+        <ul><li>${T('Перевірте, що в кадрі вся мітка з чотирма кутовими колами.', 'Make sure the whole stamp with all four corner circles is in the frame.')}</li>
         <li>${T('Більше світла, без відблисків і розмиття.', 'More light, no glare or blur.')}</li></ul><p class="tech">${tech}</p>`;
       return;
     }
     const i = r.out.info;
     const kind = i.voice ? T('Голос', 'Voice') : T('Музика і звуки', 'Music and sounds');
-    box.innerHTML = `<h2>✓ ${T('Мітку прочитано', 'Mark read')}</h2>
+    box.innerHTML = `<h2>✓ ${T('Мітку прочитано', 'Stamp read')}</h2>
       <dl><dt>${T('Підпис', 'Caption')}</dt><dd></dd>
       <dt>${T('Що в мітці', 'Contents')}</dt><dd>${kind} · ${i.codec} ${i.kbps} ${T('кбіт/с', 'kbit/s')}</dd>
       <dt>${T('Тривалість', 'Length')}</dt><dd>${i.locked ? '🔒 ' + T('з паролем', 'with a password') : fmtSec(i.seconds)}</dd>
@@ -307,7 +307,7 @@ footer a:not(.logo){text-underline-offset:3px;text-decoration-color:rgba(243,234
     v.id = 'video'; v.muted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('muted', '');
     video.replaceWith(v); video = v;
     $('cam').classList.add('on'); $('res').className = ''; $('diag').textContent = ''; stopped = false;
-    $('hint').innerHTML = T('Наведіть на мітку', 'Point at a mark');
+    $('hint').innerHTML = T('Наведіть на мітку', 'Point at a stamp');
     video.style.opacity = '0';   // hidden until Safari has laid the picture out at full size
     try {
       const tr = stream.getVideoTracks()[0], caps = tr.getCapabilities ? tr.getCapabilities() : {};
@@ -354,12 +354,12 @@ footer a:not(.logo){text-underline-offset:3px;text-decoration-color:rgba(243,234
     c.beginPath(); corners.forEach(([x, y], k) => k ? c.lineTo(x * s + ox, y * s + oy) : c.moveTo(x * s + ox, y * s + oy)); c.closePath(); c.stroke();
   }
   const HINTS = {
-    none: ['Наведіть на мітку', 'Point at a mark'],
+    none: ['Наведіть на мітку', 'Point at a stamp'],
     dark: ['Темно — додайте світла', 'Too dark — add light'],
     closer: ['Ближче', 'Closer'],
     further: ['Трохи далі', 'A bit further'],
-    center: ['Мітку — в центр рамки', 'Put the mark in the frame'],
-    tilt: ['Тримайте телефон рівно над міткою', 'Hold the phone straight over the mark'],
+    center: ['Мітку — в центр рамки', 'Put the stamp in the frame'],
+    tilt: ['Тримайте телефон рівно над міткою', 'Hold the phone straight over the stamp'],
     still: ['Не рухайте…', 'Hold still…'],
     reading: ['Знімок є — можна опустити телефон. Читаю…', 'Got the picture — you can lower the phone. Reading…'],
     again: ['Не вийшло — тримайте ще трохи', 'Not yet — keep holding'],
@@ -423,7 +423,7 @@ footer a:not(.logo){text-underline-offset:3px;text-decoration-color:rgba(243,234
     if (manual) { stopCam(); show(r, g.canvas, g.w, g.h, source); return; }
     video.play().catch(() => {});
     setHint('again');
-    if (reads === 3) $('hint').textContent = T('Не читає? Спробуйте «Сфотографувати мітку»', 'Not reading? Try “Take a photo of the mark”');
+    if (reads === 3) $('hint').textContent = T('Не читає? Спробуйте «Сфотографувати мітку»', 'Not reading? Try “Take a photo of the stamp”');
     loop = setTimeout(tick, 300);
   }
   if (LIVE_CAMERA) $('startCam').hidden = false; else $('startCam').hidden = true;
