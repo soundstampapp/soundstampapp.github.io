@@ -1,5 +1,5 @@
 // Decodes Lyra frames off the main thread and sends the audio back 0.5 s at a time.
-importScripts('lyra.js');
+importScripts('lyra.js' + self.location.search);   // ?v=… from the page: fresh after an update
 let decoder = null;
 self.onmessage = async e => {
   const { base, frames, kbps } = e.data;

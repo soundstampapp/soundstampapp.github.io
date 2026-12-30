@@ -1,5 +1,5 @@
 // Decodes off the main thread so the camera preview stays smooth.
-importScripts('reader.js');
+importScripts('reader.js' + self.location.search);   // ?v=… from the page: fresh after an update
 self.onmessage = e => {
   const { id, gray, w, h, quick, guide, lensK } = e.data;
   const t0 = performance.now();

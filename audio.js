@@ -131,28 +131,46 @@
         // Lyra is decoded in a worker, 0.5 s at a time; playback starts after the first chunks arrive.
         const w = new Worker(opts.workerUrl || 'lyra-worker.js');
         this.worker = w;
-        let t = 0, started = false, queued = [], finished = false;
+        let t = 0, started = false, queued = [], finished = false; this.gaps = 0;
         const lead = 0.25;
         const schedule = chunk => {
           const b = ctx.createBuffer(1, chunk.length, 16000); b.getChannelData(0).set(chunk);
           const s = ctx.createBufferSource(); s.buffer = b; s.connect(ctx.destination);
           if (!started) { t = ctx.currentTime + lead; started = true; }
-          if (t < ctx.currentTime) t = ctx.currentTime + 0.02;   // decoding fell behind: small gap, keep going
+          if (t < ctx.currentTime) { t = ctx.currentTime + 0.02; this.gaps++; }   // fell behind anyway: small gap, keep going
           s.start(t); t += b.duration; this.sources.push(s);
           return s;
         };
         return new Promise((resolve, reject) => {
-          let last = null, buffered = 0;
+          // Slow phones decode slower than real time. From the first chunk's speed, work out how much to decode
+          // before starting so the rest keeps ahead of playback, and never play with gaps.
+          let last = null, buffered = 0, need = 16000 * 0.5;
+          const total = packets.length * 320;
+          const begin = () => {   // one buffer for everything decoded so far: no seams
+            const all = new Float32Array(queued.reduce((n, c) => n + c.length, 0));
+            let o = 0; queued.forEach(c => { all.set(c, o); o += c.length; });
+            queued = []; if (all.length) last = schedule(all); resolve(packets.length * 0.02);
+          };
           w.onmessage = e => {
             const m = e.data;
             if (m.error) { reject(new Error(m.error)); return; }
             if (m.chunk) {
-              if (!started) { queued.push(m.chunk); buffered += m.chunk.length; if (buffered < 16000 * 0.5) return; queued.forEach(c => { last = schedule(c); }); queued = []; resolve(packets.length * 0.02); }
+              if (!started) {
+                queued.push(m.chunk); buffered += m.chunk.length;
+                if (m.ms) {
+                  // Decode time per second of sound. A phone that needs over half the real time for it decodes the
+                  // whole recording first: decoding while playing makes old phones stutter even when it keeps up.
+                  const r = (m.ms / 1000) / (m.chunk.length / 16000);
+                  if (r > 0.5) need = total;
+                }
+                if (buffered < need && buffered < total) { if (opts.onprogress) opts.onprogress(Math.min(99, Math.round(100 * buffered / need))); return; }
+                begin();
+              }
               else last = schedule(m.chunk);
             }
             if (m.done) {
               finished = true; w.terminate(); this.worker = null;
-              if (!started) { queued.forEach(c => { last = schedule(c); }); queued = []; resolve(packets.length * 0.02); }
+              if (!started) begin();
               if (last) last.onended = done; else done();
             }
           };
