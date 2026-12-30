@@ -98,6 +98,8 @@
   class Player {
     constructor() { this.ctx = null; this.sources = []; this.onend = null; this.worker = null; }
     context() {
+      // iPhone: Web Audio is silenced by the ring/silent switch unless the page declares it plays media.
+      try { if (root.navigator && navigator.audioSession && navigator.audioSession.type !== 'playback') navigator.audioSession.type = 'playback'; } catch (e) {}
       if (!this.ctx) this.ctx = new (root.AudioContext || root.webkitAudioContext)();
       if (this.ctx.state === 'suspended') this.ctx.resume();
       return this.ctx;
@@ -154,6 +156,9 @@
               if (last) last.onended = done; else done();
             }
           };
+          w.onerror = e => reject(new Error('worker: ' + (e.message || 'load failed')));
+          const guard = setTimeout(() => { if (!started && !finished) reject(new Error('no audio from the decoder')); }, 15000);
+          const _onmsg = w.onmessage; w.onmessage = e => { clearTimeout(guard); _onmsg(e); };
           w.postMessage({ base: opts.modelBase || '', frames: packets, kbps: p.kbps });
         });
       }

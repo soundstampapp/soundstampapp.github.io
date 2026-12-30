@@ -122,7 +122,7 @@ footer a:not(.logo){text-underline-offset:3px;text-decoration-color:rgba(243,234
   <span class="fl"><a href="privacy"><span class="uk">Конфіденційність</span><span class="en">Privacy</span></a>
   <a href="terms"><span class="uk">Умови використання</span><span class="en">Terms of use</span></a></span>
   <span class="r"><span class="uk">Зв’язок:</span><span class="en">Contact:</span> <a href="mailto:app.soundstamp@gmail.com">app.soundstamp@gmail.com</a></span>
-  <span>© 2026 Sound Stamp</span> <span class="ver" style="opacity:.5;font-size:12px">v2026-12-30 12:00</span>
+  <span>© 2026 Sound Stamp</span> <span class="ver" style="opacity:.5;font-size:12px">v2026-12-30 12:40</span>
 </div></footer>
 <script src="lang.js"></script>
 <script src="reader.js"></script>
@@ -194,15 +194,17 @@ footer a:not(.logo){text-underline-offset:3px;text-decoration-color:rgba(243,234
     let packets = p.locked ? null : p.packets, playing = false;
     const msg = (t, err) => { let m = el.querySelector('.msg'); if (!m) { m = document.createElement('p'); m.className = 'msg'; el.append(m); } m.textContent = t; m.classList.toggle('err', !!err); };
     const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'btn p'; btn.innerHTML = PLAY();
-    const setIdle = () => { playing = false; btn.innerHTML = PLAY(); };
+    const setIdle = () => { playing = false; btn.innerHTML = PLAY(); const m = el.querySelector('.msg'); if (m && m.textContent.startsWith('🔊')) m.remove(); };
     player.onend = setIdle;
     async function start() {
       player.context();   // inside the tap: browsers only start sound from a user action
       playing = true; btn.innerHTML = STOP();
       try {
         if (p.codec === SoundStampAudio.CODEC_LYRA && !p.locked) msg(T('Готую голос…', 'Preparing the voice…'));
-        await player.play(p, packets, { workerUrl: 'lyra-worker.js', modelBase: '' });
-        const m = el.querySelector('.msg'); if (m && m.textContent === T('Готую голос…', 'Preparing the voice…')) m.remove();
+        const dur = await player.play(p, packets, { workerUrl: 'lyra-worker.js', modelBase: '' });
+        if (!playing) return;
+        const st = player.ctx ? player.ctx.state : '?';
+        msg(st === 'running' ? `🔊 ${T('Грає', 'Playing')} · ${fmtSec(dur)}` : `${T('Браузер не вмикає звук', 'The browser keeps the sound off')} (${st})`, st !== 'running');
       } catch (x) { setIdle(); msg(T('Не вдалося відтворити звук у цьому браузері.', 'This browser could not play the sound.') + ' ' + x.message, true); }
     }
     btn.addEventListener('click', () => { if (playing) { player.stop(); setIdle(); } else start(); });
