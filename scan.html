@@ -188,7 +188,7 @@ footer a:not(.logo){text-underline-offset:3px;text-decoration-color:rgba(243,234
   });
 
   // camera
-  let stream = null, loop = null, stopped = true, session = 0, tries = 0;
+  let stream = null, loop = null, stopped = true, session = 0, tries = 0, capsNote = '';
   let video = $('video');
   const ov = $('overlay');
   async function startCam() {
@@ -212,6 +212,7 @@ footer a:not(.logo){text-underline-offset:3px;text-decoration-color:rgba(243,234
     video.style.opacity = '0';   // hidden until Safari has laid the picture out at full size
     try {
       const tr = stream.getVideoTracks()[0], caps = tr.getCapabilities ? tr.getCapabilities() : {};
+      capsNote = caps.width && caps.height ? ` · max ${caps.width.max}×${caps.height.max}` : ' · max ?';
       if (caps.focusMode && caps.focusMode.includes('continuous')) await tr.applyConstraints({ advanced: [{ focusMode: 'continuous' }] });
       // Older Android phones start at 1280×960 or less. Ask for up to 1920 on the long side in 4:3, which keeps
       // the most of a square mark in the frame; the browser picks the nearest size the camera offers.
@@ -249,7 +250,7 @@ footer a:not(.logo){text-underline-offset:3px;text-decoration-color:rgba(243,234
       const r = await run(g.gray, g.w, g.h, true);
       if (stopped) return;
       tries++;
-      $('diag').textContent = `${video.videoWidth}×${video.videoHeight} · ${tries} ${T('спроб', 'tries')} · ${r.ms} ms`;
+      $('diag').textContent = `${video.videoWidth}×${video.videoHeight}${capsNote} · ${tries} ${T('спроб', 'tries')} · ${r.ms} ms · v2`;
       if (tries === 25) $('hint').innerHTML = T('Не читає? Натисніть кнопку внизу, щоб зробити знімок', 'Not reading? Tap the button below to take a photo');
       if (r.out && (r.out.info || r.out.newer)) {
         drawQuad(r.out.corners, g.w, g.h, '#7bd389');
