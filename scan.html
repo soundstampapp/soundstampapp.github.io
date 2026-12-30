@@ -41,11 +41,12 @@ footer a:not(.logo){text-underline-offset:3px;text-decoration-color:rgba(243,234
 .btn{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:14px;padding:14px 20px;font:700 16px Inter,sans-serif;cursor:pointer;min-height:52px;text-decoration:none}
 .btn.p{background:var(--coral);color:#fff}.btn.s{background:#26231e;color:var(--ink);border:1px solid var(--line)}
 .btn svg{width:22px;height:22px}
-#cam{display:none;position:relative;margin:20px 0;border-radius:18px;overflow:hidden;background:#000;max-width:520px}
+#cam{display:none;position:relative;margin:20px auto;border-radius:18px;overflow:hidden;background:#000;width:100%;max-width:520px;aspect-ratio:3/4;max-height:72vh}
 #cam.on{display:block}
-#cam video{width:100%;display:block}
+#cam video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 #cam canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #cam .bar{position:absolute;left:0;right:0;bottom:0;display:flex;gap:10px;justify-content:center;align-items:center;padding:14px;background:linear-gradient(transparent,rgba(0,0,0,.7))}
+#cam .diag{position:absolute;top:48px;left:50%;transform:translateX(-50%);color:rgba(255,255,255,.75);font-size:12px;white-space:nowrap;text-shadow:0 1px 2px #000}
 #cam .hint{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.6);color:#fff;border-radius:20px;padding:6px 14px;font-size:14px;white-space:nowrap}
 .shot{width:64px;height:64px;border-radius:50%;border:4px solid #fff;background:rgba(255,255,255,.25);cursor:pointer}
 #res{display:none;margin:22px 0;padding:22px;border-radius:18px;background:#1d1b17;border:1px solid var(--line)}
@@ -64,6 +65,12 @@ footer a:not(.logo){text-underline-offset:3px;text-decoration-color:rgba(243,234
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="icon" href="icon.png" type="image/png" sizes="128x128">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+.scanbtn{display:none;align-items:center;gap:7px;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:20px;padding:8px 13px;font:600 14px Inter,sans-serif;min-height:40px}.scanbtn svg{width:18px;height:18px}
+@media(max-width:720px){.scanbtn{display:inline-flex;margin-left:auto}.scanbtn+#lang{margin-left:0}}
+@media(max-width:720px){nav .wrap{flex-wrap:nowrap;gap:8px}.logo{gap:10px;letter-spacing:.12em;font-size:13px;white-space:nowrap}.logo img{width:38px;height:38px}.scanbtn{padding:8px 11px}}
+@media(max-width:370px){.scanbtn .uk,.scanbtn .en{display:none!important}}
+</style>
 </head>
 <body>
 <nav><div class="wrap">
@@ -75,6 +82,7 @@ footer a:not(.logo){text-underline-offset:3px;text-decoration-color:rgba(243,234
     <a href="./#faq"><span class="uk">Питання</span><span class="en">Questions</span></a>
     <a href="scan"><span class="uk">Зчитати мітку</span><span class="en">Read a mark</span></a>
   </div>
+  <a class="scanbtn" href="scan" aria-label="Зчитати мітку / Read a mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5h3M17 5h3v3M20 16v3h-3M7 19H4v-3"/><circle cx="12" cy="12" r="3.5"/></svg><span class="uk">Зчитати</span><span class="en">Read</span></a>
   <button id="lang" type="button" aria-label="Мова / Language">EN</button>
 </div></nav>
 <main>
@@ -90,6 +98,7 @@ footer a:not(.logo){text-underline-offset:3px;text-decoration-color:rgba(243,234
   <video id="video" playsinline muted></video>
   <canvas id="overlay"></canvas>
   <div class="hint" id="hint"><span class="uk">Наведіть на мітку</span><span class="en">Point at a mark</span></div>
+  <div class="diag" id="diag"></div>
   <div class="bar">
     <button class="shot" id="shot" type="button" aria-label="Зняти / Capture"></button>
     <button class="btn s" id="stopCam" type="button" style="position:absolute;right:14px;min-height:40px;padding:8px 14px"><span class="uk">Закрити</span><span class="en">Close</span></button>
@@ -179,19 +188,23 @@ footer a:not(.logo){text-underline-offset:3px;text-decoration-color:rgba(243,234
   });
 
   // camera
-  let stream = null, loop = null, stopped = true;
+  let stream = null, loop = null, stopped = true, session = 0, tries = 0;
   const video = $('video'), ov = $('overlay');
   async function startCam() {
+    stopCam();
+    const my = ++session; tries = 0;
     try {
-      stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } } });
+      stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 } } });
     } catch (x) {
       const box = $('res'); box.className = 'on bad';
       box.innerHTML = `<h2>${T('Немає доступу до камери', 'No camera access')}</h2><p>${T('Дозвольте доступ до камери в налаштуваннях браузера або виберіть фото.', 'Allow camera access in the browser settings, or choose a photo.')}</p><p class="tech">${x}</p>`;
       return;
     }
-    video.srcObject = stream; await video.play();
-    $('cam').classList.add('on'); $('res').className = ''; stopped = false;
+    if (my !== session) { stream.getTracks().forEach(t => t.stop()); return; }
+    video.srcObject = stream; await video.play().catch(() => {});
+    $('cam').classList.add('on'); $('res').className = ''; $('diag').textContent = ''; stopped = false;
     $('cam').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    drawQuad(null, 1, 1);
     tick();
   }
   function stopCam() {
@@ -199,11 +212,15 @@ footer a:not(.logo){text-underline-offset:3px;text-decoration-color:rgba(243,234
     if (stream) stream.getTracks().forEach(t => t.stop());
     stream = null; $('cam').classList.remove('on');
   }
+  // The preview fills the box (object-fit: cover), so frame pixels are scaled and cropped: map them the same way.
   function drawQuad(corners, w, h, color) {
-    ov.width = w; ov.height = h; const c = ov.getContext('2d'); c.clearRect(0, 0, w, h);
+    const dpr = window.devicePixelRatio || 1, cw = ov.clientWidth, ch = ov.clientHeight;
+    ov.width = Math.round(cw * dpr); ov.height = Math.round(ch * dpr);
+    const c = ov.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, cw, ch);
     if (!corners) return;
-    c.strokeStyle = color; c.lineWidth = Math.max(4, w / 120); c.lineJoin = 'round';
-    c.beginPath(); corners.forEach(([x, y], k) => k ? c.lineTo(x, y) : c.moveTo(x, y)); c.closePath(); c.stroke();
+    const s = Math.max(cw / w, ch / h), ox = (cw - w * s) / 2, oy = (ch - h * s) / 2;
+    c.strokeStyle = color; c.lineWidth = 4; c.lineJoin = 'round';
+    c.beginPath(); corners.forEach(([x, y], k) => k ? c.lineTo(x * s + ox, y * s + oy) : c.moveTo(x * s + ox, y * s + oy)); c.closePath(); c.stroke();
   }
   async function tick() {
     if (stopped) return;
@@ -211,10 +228,14 @@ footer a:not(.logo){text-underline-offset:3px;text-decoration-color:rgba(243,234
       const g = grayFrom(video, video.videoWidth, video.videoHeight, 1920);
       const r = await run(g.gray, g.w, g.h, true);
       if (stopped) return;
+      tries++;
+      $('diag').textContent = `${video.videoWidth}×${video.videoHeight} · ${tries} ${T('спроб', 'tries')} · ${r.ms} ms`;
       if (r.out && (r.out.info || r.out.newer)) {
         drawQuad(r.out.corners, g.w, g.h, '#7bd389');
         if (navigator.vibrate) navigator.vibrate(40);
-        stopCam(); show(r, g.canvas, g.w, g.h, T('камера', 'camera'));
+        stopped = true;
+        const my = session;
+        setTimeout(() => { if (my !== session) return; stopCam(); drawQuad(null, 1, 1); show(r, g.canvas, g.w, g.h, T('камера', 'camera') + ` · ${tries} ${T('спроб', 'tries')}`); }, 450);
         return;
       }
     }
