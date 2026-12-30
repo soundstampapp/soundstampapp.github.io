@@ -62,6 +62,7 @@ footer a:not(.logo){text-underline-offset:3px;text-decoration-color:rgba(243,234
 .tech{font-size:13px;color:#7d766a;margin-top:12px;word-break:break-word}
 .note{font-size:15px}
 
+[hidden]{display:none!important}
 .play{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0 6px}
 .play input{flex:1 1 160px;min-width:0;background:#141310;border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:12px 14px;font:16px Inter,sans-serif}
 .play .msg{flex-basis:100%;font-size:14px;color:var(--soft);margin:0}
@@ -92,12 +93,15 @@ footer a:not(.logo){text-underline-offset:3px;text-decoration-color:rgba(243,234
 </div></nav>
 <main>
 <h1><span class="uk">Зчитати мітку</span><span class="en">Read a mark</span></h1>
-<p class="lead"><span class="uk">Наведіть камеру телефона на мітку Sound Stamp або виберіть її фото — і послухайте, що в ній записано.</span><span class="en">Point your phone camera at a Sound Stamp mark or choose a photo of it — and hear what it holds.</span></p>
+<p class="lead"><span class="uk">Сфотографуйте мітку Sound Stamp або виберіть її фото — і послухайте, що в ній записано.</span><span class="en">Take a photo of a Sound Stamp mark or choose one — and hear what it holds.</span></p>
 <p class="note"><span class="uk">Усе відбувається на вашому пристрої: фото й пароль нікуди не надсилаються. Зробити власну мітку можна в застосунку Sound Stamp для iPhone.</span><span class="en">Everything happens on your device: the photo and the password are not sent anywhere. To make your own mark, use the Sound Stamp app for iPhone.</span></p>
 <div class="acts">
-  <button class="btn p" id="startCam" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5h3M17 5h3v3M20 16v3h-3M7 19H4v-3"/><circle cx="12" cy="12" r="3.5"/></svg><span class="uk">Увімкнути камеру</span><span class="en">Turn on the camera</span></button>
-  <label class="btn s" for="file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-8 8"/></svg><span class="uk">Вибрати фото</span><span class="en">Choose a photo</span></label>
+  <label class="btn p" for="photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span class="uk">Сфотографувати мітку</span><span class="en">Take a photo of the mark</span></label>
+  <input id="photo" type="file" accept="image/*" capture="environment" hidden>
+  <label class="btn s" for="file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-8 8"/></svg><span class="uk">Вибрати з галереї</span><span class="en">Choose from the gallery</span></label>
   <input id="file" type="file" accept="image/*" hidden>
+  <!-- Live camera: switched off (LIVE_CAMERA = false below); kept for later. -->
+  <button class="btn s" id="startCam" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5h3M17 5h3v3M20 16v3h-3M7 19H4v-3"/><circle cx="12" cy="12" r="3.5"/></svg><span class="uk">Увімкнути камеру</span><span class="en">Turn on the camera</span></button>
 </div>
 <div id="cam">
   <video id="video" playsinline muted></video>
@@ -114,7 +118,7 @@ footer a:not(.logo){text-underline-offset:3px;text-decoration-color:rgba(243,234
 <ul>
   <li><span class="uk">Уся мітка з чотирма кутовими колами має бути в кадрі.</span><span class="en">Keep the whole mark, all four corner circles, in the frame.</span></li>
   <li><span class="uk">Рівне світло без відблисків; тримайте телефон рівно над міткою.</span><span class="en">Even light without glare; hold the phone straight above the mark.</span></li>
-  <li><span class="uk">Якщо камера не фокусується зблизька, відсуньте телефон далі: мітка може займати лише частину кадру.</span><span class="en">If the camera won't focus up close, move the phone back: the mark may fill just part of the frame.</span></li>
+  <li><span class="uk">Якщо камера не фокусується зблизька, відсуньте телефон далі або наблизьте камерою: мітка може займати лише частину кадру.</span><span class="en">If the camera won't focus up close, move the phone back or zoom in: the mark may fill just part of the frame.</span></li>
 </ul>
 </main>
 <footer class="band" style="padding-block:28px"><div class="wrap">
@@ -122,7 +126,7 @@ footer a:not(.logo){text-underline-offset:3px;text-decoration-color:rgba(243,234
   <span class="fl"><a href="privacy"><span class="uk">Конфіденційність</span><span class="en">Privacy</span></a>
   <a href="terms"><span class="uk">Умови використання</span><span class="en">Terms of use</span></a></span>
   <span class="r"><span class="uk">Зв’язок:</span><span class="en">Contact:</span> <a href="mailto:app.soundstamp@gmail.com">app.soundstamp@gmail.com</a></span>
-  <span>© 2026 Sound Stamp</span> <span class="ver" style="opacity:.5;font-size:12px">v2026-12-30 12:40</span>
+  <span>© 2026 Sound Stamp</span> <span class="ver" style="opacity:.5;font-size:12px">v2026-12-30 12:50</span>
 </div></footer>
 <script src="lang.js"></script>
 <script src="reader.js"></script>
@@ -229,7 +233,7 @@ footer a:not(.logo){text-underline-offset:3px;text-decoration-color:rgba(243,234
   }
 
   // photo
-  $('file').addEventListener('change', async e => {
+  const onPicture = async e => {
     const f = e.target.files[0]; if (!f) return;
     player.stop();
     const box = $('res'); box.className = 'on'; box.innerHTML = `<p>${T('Читаю…', 'Reading…')}</p>`;
@@ -239,9 +243,15 @@ footer a:not(.logo){text-underline-offset:3px;text-decoration-color:rgba(243,234
     const r = await run(g.gray, g.w, g.h, false);
     show(r, g.canvas, g.w, g.h, T('фото', 'photo'));
     e.target.value = '';
-  });
+  };
+  $('file').addEventListener('change', onPicture);
+  $('photo').addEventListener('change', onPicture);
 
-  // camera
+  // ---- live camera ----
+  // Switched off on 2026-12-30: a photo from the phone's own camera reads far more reliably (full resolution,
+  // the phone's focus and zoom; old Android phones give a web page only a small video picture). The code stays
+  // so it can come back: set LIVE_CAMERA = true.
+  const LIVE_CAMERA = false;
   let stream = null, loop = null, stopped = true, session = 0, tries = 0, capsNote = '';
   let video = $('video');
   const ov = $('overlay');
@@ -320,6 +330,7 @@ footer a:not(.logo){text-underline-offset:3px;text-decoration-color:rgba(243,234
     }
     loop = setTimeout(tick, 120);
   }
+  if (LIVE_CAMERA) $('startCam').hidden = false;
   $('startCam').addEventListener('click', startCam);
   $('stopCam').addEventListener('click', stopCam);
   $('shot').addEventListener('click', async () => {
