@@ -189,7 +189,8 @@ footer a:not(.logo){text-underline-offset:3px;text-decoration-color:rgba(243,234
 
   // camera
   let stream = null, loop = null, stopped = true, session = 0, tries = 0;
-  const video = $('video'), ov = $('overlay');
+  let video = $('video');
+  const ov = $('overlay');
   async function startCam() {
     stopCam();
     const my = ++session; tries = 0;
@@ -201,8 +202,13 @@ footer a:not(.logo){text-underline-offset:3px;text-decoration-color:rgba(243,234
       return;
     }
     if (my !== session) { stream.getTracks().forEach(t => t.stop()); return; }
-    video.srcObject = stream; await video.play().catch(() => {});
+    // A fresh <video> each time: iPhone Safari keeps the old element's layout after its stream stops and then
+    // shows the new picture letterboxed. The box is shown first so the element is laid out at full size.
+    const v = document.createElement('video');
+    v.id = 'video'; v.muted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('muted', '');
+    video.replaceWith(v); video = v;
     $('cam').classList.add('on'); $('res').className = ''; $('diag').textContent = ''; stopped = false;
+    video.srcObject = stream; await video.play().catch(() => {});
     $('cam').scrollIntoView({ behavior: 'smooth', block: 'center' });
     drawQuad(null, 1, 1);
     tick();
@@ -210,7 +216,7 @@ footer a:not(.logo){text-underline-offset:3px;text-decoration-color:rgba(243,234
   function stopCam() {
     stopped = true; clearTimeout(loop);
     if (stream) stream.getTracks().forEach(t => t.stop());
-    stream = null; $('cam').classList.remove('on');
+    stream = null; if (video) { video.pause(); video.srcObject = null; } $('cam').classList.remove('on');
   }
   // The preview fills the box (object-fit: cover), so frame pixels are scaled and cropped: map them the same way.
   function drawQuad(corners, w, h, color) {
