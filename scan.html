@@ -208,7 +208,18 @@ footer a:not(.logo){text-underline-offset:3px;text-decoration-color:rgba(243,234
     v.id = 'video'; v.muted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('muted', '');
     video.replaceWith(v); video = v;
     $('cam').classList.add('on'); $('res').className = ''; $('diag').textContent = ''; stopped = false;
+    $('hint').innerHTML = T('Наведіть на мітку', 'Point at a mark');
     video.style.opacity = '0';   // hidden until Safari has laid the picture out at full size
+    try {
+      const tr = stream.getVideoTracks()[0], caps = tr.getCapabilities ? tr.getCapabilities() : {};
+      if (caps.focusMode && caps.focusMode.includes('continuous')) await tr.applyConstraints({ advanced: [{ focusMode: 'continuous' }] });
+      // Older Android phones start at 1280×960 or less. Ask for up to 1920 on the long side in 4:3, which keeps
+      // the most of a square mark in the frame; the browser picks the nearest size the camera offers.
+      if (caps.width && caps.height && Math.max(caps.width.max, caps.height.max) >= 1600) {
+        const s = tr.getSettings(), long = Math.max(s.width || 0, s.height || 0);
+        if (long < 1900) await tr.applyConstraints({ width: { ideal: Math.min(1920, caps.width.max) }, height: { ideal: Math.min(1440, caps.height.max) } });
+      }
+    } catch (x) {}
     video.srcObject = stream; await video.play().catch(() => {});
     const reveal = () => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(() => { if (video === v) video.style.opacity = '1'; }, 120)));
     if (video.videoWidth) reveal(); else video.addEventListener('loadedmetadata', reveal, { once: true });
@@ -239,6 +250,7 @@ footer a:not(.logo){text-underline-offset:3px;text-decoration-color:rgba(243,234
       if (stopped) return;
       tries++;
       $('diag').textContent = `${video.videoWidth}×${video.videoHeight} · ${tries} ${T('спроб', 'tries')} · ${r.ms} ms`;
+      if (tries === 25) $('hint').innerHTML = T('Не читає? Натисніть кнопку внизу, щоб зробити знімок', 'Not reading? Tap the button below to take a photo');
       if (r.out && (r.out.info || r.out.newer)) {
         drawQuad(r.out.corners, g.w, g.h, '#7bd389');
         if (navigator.vibrate) navigator.vibrate(40);
@@ -254,13 +266,26 @@ footer a:not(.logo){text-underline-offset:3px;text-decoration-color:rgba(243,234
   $('stopCam').addEventListener('click', stopCam);
   $('shot').addEventListener('click', async () => {
     if (!video.videoWidth) return;
-    const g = grayFrom(video, video.videoWidth, video.videoHeight, 2400);
+    const box = $('res');
+    // Where the browser can (Chrome on Android), take a real photo at the camera's full resolution:
+    // older phones give the page only a small video picture.
+    let g = null, source = T('знімок', 'shot');
+    const track = stream && stream.getVideoTracks()[0];
+    if (track && 'ImageCapture' in window) {
+      try {
+        const blob = await new ImageCapture(track).takePhoto();
+        const bmp = await createImageBitmap(blob);
+        g = grayFrom(bmp, bmp.width, bmp.height, 3000);
+        source = T('фото камери', 'camera photo');
+      } catch (x) { g = null; }
+    }
+    if (!g) g = grayFrom(video, video.videoWidth, video.videoHeight, 2400);
     stopCam();
-    const box = $('res'); box.className = 'on'; box.innerHTML = `<p>${T('Читаю…', 'Reading…')}</p>`;
+    box.className = 'on'; box.innerHTML = `<p>${T('Читаю…', 'Reading…')}</p>`;
     const wait = () => new Promise(r => { const t = setInterval(() => { if (!busy) { clearInterval(t); r(); } }, 30); });
     await wait();
     const r = await run(g.gray, g.w, g.h, false);
-    show(r, g.canvas, g.w, g.h, T('знімок', 'shot'));
+    show(r, g.canvas, g.w, g.h, source);
   });
 })();
 </script>
