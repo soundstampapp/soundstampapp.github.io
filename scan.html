@@ -117,7 +117,7 @@ footer a:not(.logo){text-underline-offset:3px;text-decoration-color:rgba(243,234
   <span class="fl"><a href="privacy"><span class="uk">Конфіденційність</span><span class="en">Privacy</span></a>
   <a href="terms"><span class="uk">Умови використання</span><span class="en">Terms of use</span></a></span>
   <span class="r"><span class="uk">Зв’язок:</span><span class="en">Contact:</span> <a href="mailto:app.soundstamp@gmail.com">app.soundstamp@gmail.com</a></span>
-  <span>© 2026 Sound Stamp</span> <span class="ver" style="opacity:.5;font-size:12px">v2026-12-30 11:03</span>
+  <span>© 2026 Sound Stamp</span> <span class="ver" style="opacity:.5;font-size:12px">v2026-12-30 11:10</span>
 </div></footer>
 <script src="lang.js"></script>
 <script src="reader.js"></script>
@@ -195,7 +195,9 @@ footer a:not(.logo){text-underline-offset:3px;text-decoration-color:rgba(243,234
     stopCam();
     const my = ++session; tries = 0;
     try {
-      stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 } } });
+      // Android Chrome falls back to 1280×960 unless both sides are asked for; iPhone gives 1920 on its own.
+      const android = /Android/i.test(navigator.userAgent);
+      stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: Object.assign({ facingMode: { ideal: 'environment' }, width: { ideal: 1920 } }, android ? { height: { ideal: 1080 } } : {}) });
     } catch (x) {
       const box = $('res'); box.className = 'on bad';
       box.innerHTML = `<h2>${T('Немає доступу до камери', 'No camera access')}</h2><p>${T('Дозвольте доступ до камери в налаштуваннях браузера або виберіть фото.', 'Allow camera access in the browser settings, or choose a photo.')}</p><p class="tech">${x}</p>`;
@@ -218,7 +220,7 @@ footer a:not(.logo){text-underline-offset:3px;text-decoration-color:rgba(243,234
       // the most of a square mark in the frame; the browser picks the nearest size the camera offers.
       if (caps.width && caps.height && Math.max(caps.width.max, caps.height.max) >= 1600) {
         const s = tr.getSettings(), long = Math.max(s.width || 0, s.height || 0);
-        if (long < 1900) await tr.applyConstraints({ width: { ideal: Math.min(1920, caps.width.max) }, height: { ideal: Math.min(1440, caps.height.max) } });
+        if (long < 1900) await tr.applyConstraints({ width: { ideal: Math.min(1920, caps.width.max) }, height: { ideal: Math.min(1080, caps.height.max) } });
       }
     } catch (x) {}
     video.srcObject = stream; await video.play().catch(() => {});
@@ -250,7 +252,7 @@ footer a:not(.logo){text-underline-offset:3px;text-decoration-color:rgba(243,234
       const r = await run(g.gray, g.w, g.h, true);
       if (stopped) return;
       tries++;
-      $('diag').textContent = `${video.videoWidth}×${video.videoHeight}${capsNote} · ${tries} ${T('спроб', 'tries')} · ${r.ms} ms · v2`;
+      $('diag').textContent = `${video.videoWidth}×${video.videoHeight}${capsNote} · ${tries} ${T('спроб', 'tries')} · ${r.ms} ms · v3`;
       if (tries === 25) $('hint').innerHTML = T('Не читає? Натисніть кнопку внизу, щоб зробити знімок', 'Not reading? Tap the button below to take a photo');
       if (r.out && (r.out.info || r.out.newer)) {
         drawQuad(r.out.corners, g.w, g.h, '#7bd389');
