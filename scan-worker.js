@@ -9,7 +9,9 @@ self.onmessage = e => {
   if (res && res.newer) out = { newer: true };
   else if (res) {
     const H = res.H, A = self.SoundStampReader.apply;
-    out = { info: res.info, corners: [[0, 0], [1, 0], [1, 1], [0, 1]].map(([x, y]) => A(H, x, y)) };
+    const p = res.payload;
+    out = { info: res.info, corners: [[0, 0], [1, 0], [1, 1], [0, 1]].map(([x, y]) => A(H, x, y)),
+      payload: { codec: p.codec, sr: p.sr, kbps: p.kbps, locked: p.locked, packets: p.packets, sealed: p.sealed, aad: p.aad } };
   }
   self.postMessage({ id, out, err, ms: Math.round(performance.now() - t0) });
 };

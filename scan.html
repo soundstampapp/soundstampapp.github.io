@@ -61,6 +61,11 @@ footer a:not(.logo){text-underline-offset:3px;text-decoration-color:rgba(243,234
 #res ul{margin:8px 0 0;padding-left:20px}
 .tech{font-size:13px;color:#7d766a;margin-top:12px;word-break:break-word}
 .note{font-size:15px}
+
+.play{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0 6px}
+.play input{flex:1 1 160px;min-width:0;background:#141310;border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:12px 14px;font:16px Inter,sans-serif}
+.play .msg{flex-basis:100%;font-size:14px;color:var(--soft);margin:0}
+.play .msg.err{color:var(--coral)}
 </style>
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="icon" href="icon.png" type="image/png" sizes="128x128">
@@ -87,8 +92,8 @@ footer a:not(.logo){text-underline-offset:3px;text-decoration-color:rgba(243,234
 </div></nav>
 <main>
 <h1><span class="uk">Зчитати мітку</span><span class="en">Read a mark</span></h1>
-<p class="lead"><span class="uk">Наведіть камеру телефона на мітку Sound Stamp або виберіть її фото. Сторінка прочитає мітку й покаже, що в ній записано.</span><span class="en">Point your phone camera at a Sound Stamp mark or choose a photo of it. The page reads the mark and shows what it holds.</span></p>
-<p class="note"><span class="uk">Поки що сторінка лише читає мітку, звуку тут ще немає. Послухати можна в застосунку Sound Stamp для iPhone. Усе відбувається на вашому пристрої: фото нікуди не надсилається.</span><span class="en">For now the page only reads the mark, there is no sound here yet. You can listen in the Sound Stamp app for iPhone. Everything happens on your device: the photo is not sent anywhere.</span></p>
+<p class="lead"><span class="uk">Наведіть камеру телефона на мітку Sound Stamp або виберіть її фото — і послухайте, що в ній записано.</span><span class="en">Point your phone camera at a Sound Stamp mark or choose a photo of it — and hear what it holds.</span></p>
+<p class="note"><span class="uk">Усе відбувається на вашому пристрої: фото й пароль нікуди не надсилаються. Зробити власну мітку можна в застосунку Sound Stamp для iPhone.</span><span class="en">Everything happens on your device: the photo and the password are not sent anywhere. To make your own mark, use the Sound Stamp app for iPhone.</span></p>
 <div class="acts">
   <button class="btn p" id="startCam" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5h3M17 5h3v3M20 16v3h-3M7 19H4v-3"/><circle cx="12" cy="12" r="3.5"/></svg><span class="uk">Увімкнути камеру</span><span class="en">Turn on the camera</span></button>
   <label class="btn s" for="file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-8 8"/></svg><span class="uk">Вибрати фото</span><span class="en">Choose a photo</span></label>
@@ -117,10 +122,11 @@ footer a:not(.logo){text-underline-offset:3px;text-decoration-color:rgba(243,234
   <span class="fl"><a href="privacy"><span class="uk">Конфіденційність</span><span class="en">Privacy</span></a>
   <a href="terms"><span class="uk">Умови використання</span><span class="en">Terms of use</span></a></span>
   <span class="r"><span class="uk">Зв’язок:</span><span class="en">Contact:</span> <a href="mailto:app.soundstamp@gmail.com">app.soundstamp@gmail.com</a></span>
-  <span>© 2026 Sound Stamp</span> <span class="ver" style="opacity:.5;font-size:12px">v2026-12-30 11:10</span>
+  <span>© 2026 Sound Stamp</span> <span class="ver" style="opacity:.5;font-size:12px">v2026-12-30 12:00</span>
 </div></footer>
 <script src="lang.js"></script>
 <script src="reader.js"></script>
+<script src="audio.js"></script>
 <script>
 (() => {
   const $ = id => document.getElementById(id);
@@ -161,9 +167,10 @@ footer a:not(.logo){text-underline-offset:3px;text-decoration-color:rgba(243,234
       <dt>${T('Тривалість', 'Length')}</dt><dd>${i.locked ? '🔒 ' + T('з паролем', 'with a password') : fmtSec(i.seconds)}</dd>
       <dt>${T('Вигляд', 'Layout')}</dt><dd>${i.layout === 'ring' ? T('з кільцем', 'with the ring') : T('без кільця', 'without the ring')}</dd>
       ${i.recorded ? `<dt>${T('Записано', 'Recorded')}</dt><dd>${new Date(i.recorded).toLocaleString(L(), { timeZone: 'UTC', dateStyle: 'medium', timeStyle: 'short' })}</dd>` : ''}</dl>
-      <p class="note">${T('Послухати можна в застосунку Sound Stamp для iPhone.', 'Listen in the Sound Stamp app for iPhone.')}</p>
+      <div class="play"></div>
       <div class="pic"></div><p class="tech">${tech}</p>`;
     box.querySelector('dd').textContent = i.title || '—';
+    setupPlay(box.querySelector('.play'), r.out.payload, i);
     if (picCanvas) {
       const pic = box.querySelector('.pic');
       const img = new Image(); img.src = picCanvas.toDataURL('image/jpeg', 0.8); img.alt = '';
@@ -175,9 +182,54 @@ footer a:not(.logo){text-underline-offset:3px;text-decoration-color:rgba(243,234
     box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
 
+
+  // ---- sound ----
+  const player = new SoundStampAudio.Player();
+  const PLAY = () => `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>${T('Слухати', 'Listen')}`;
+  const STOP = () => `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>${T('Зупинити', 'Stop')}`;
+  function setupPlay(el, p, info) {
+    player.stop();
+    const supported = p.codec === SoundStampAudio.CODEC_OPUS || p.codec === SoundStampAudio.CODEC_LYRA;
+    if (!supported) { el.innerHTML = `<p class="msg">${T('Цей звук можна послухати лише в застосунку Sound Stamp.', 'This sound plays only in the Sound Stamp app.')}</p>`; return; }
+    let packets = p.locked ? null : p.packets, playing = false;
+    const msg = (t, err) => { let m = el.querySelector('.msg'); if (!m) { m = document.createElement('p'); m.className = 'msg'; el.append(m); } m.textContent = t; m.classList.toggle('err', !!err); };
+    const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'btn p'; btn.innerHTML = PLAY();
+    const setIdle = () => { playing = false; btn.innerHTML = PLAY(); };
+    player.onend = setIdle;
+    async function start() {
+      player.context();   // inside the tap: browsers only start sound from a user action
+      playing = true; btn.innerHTML = STOP();
+      try {
+        if (p.codec === SoundStampAudio.CODEC_LYRA && !p.locked) msg(T('Готую голос…', 'Preparing the voice…'));
+        await player.play(p, packets, { workerUrl: 'lyra-worker.js', modelBase: '' });
+        const m = el.querySelector('.msg'); if (m && m.textContent === T('Готую голос…', 'Preparing the voice…')) m.remove();
+      } catch (x) { setIdle(); msg(T('Не вдалося відтворити звук у цьому браузері.', 'This browser could not play the sound.') + ' ' + x.message, true); }
+    }
+    btn.addEventListener('click', () => { if (playing) { player.stop(); setIdle(); } else start(); });
+    if (!p.locked) { el.append(btn); return; }
+    const inp = document.createElement('input'); inp.type = 'password'; inp.autocomplete = 'off';
+    inp.placeholder = T('Пароль', 'Password'); inp.setAttribute('aria-label', T('Пароль', 'Password'));
+    const open = document.createElement('button'); open.type = 'button'; open.className = 'btn p'; open.textContent = T('Відкрити', 'Unlock');
+    async function tryOpen() {
+      if (!inp.value) { inp.focus(); return; }
+      player.context();
+      open.disabled = true; msg(T('Перевіряю пароль…', 'Checking the password…'));
+      try {
+        packets = await SoundStampAudio.unlock(p, inp.value);
+        inp.remove(); open.remove(); el.prepend(btn);
+        msg('🔓 ' + T('Відкрито', 'Unlocked') + ' · ' + fmtSec(packets.length * 0.02));
+        start();
+      } catch (x) { open.disabled = false; msg(x.wrongPassword ? T('Неправильний пароль', 'Wrong password') : T('Не вдалося відкрити', 'Could not unlock'), true); inp.select(); }
+    }
+    open.addEventListener('click', tryOpen);
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter') tryOpen(); });
+    el.append(inp, open);
+  }
+
   // photo
   $('file').addEventListener('change', async e => {
     const f = e.target.files[0]; if (!f) return;
+    player.stop();
     const box = $('res'); box.className = 'on'; box.innerHTML = `<p>${T('Читаю…', 'Reading…')}</p>`;
     const bmp = await createImageBitmap(f, { imageOrientation: 'from-image' }).catch(() => null);
     if (!bmp) { box.innerHTML = `<p>${T('Не вдалося відкрити фото.', 'Could not open the photo.')}</p>`; return; }
@@ -192,6 +244,7 @@ footer a:not(.logo){text-underline-offset:3px;text-decoration-color:rgba(243,234
   let video = $('video');
   const ov = $('overlay');
   async function startCam() {
+    player.stop();
     stopCam();
     const my = ++session; tries = 0;
     try {
@@ -252,7 +305,7 @@ footer a:not(.logo){text-underline-offset:3px;text-decoration-color:rgba(243,234
       const r = await run(g.gray, g.w, g.h, true);
       if (stopped) return;
       tries++;
-      $('diag').textContent = `${video.videoWidth}×${video.videoHeight}${capsNote} · ${tries} ${T('спроб', 'tries')} · ${r.ms} ms · v3`;
+      $('diag').textContent = `${video.videoWidth}×${video.videoHeight}${capsNote} · ${tries} ${T('спроб', 'tries')} · ${r.ms} ms · v4`;
       if (tries === 25) $('hint').innerHTML = T('Не читає? Натисніть кнопку внизу, щоб зробити знімок', 'Not reading? Tap the button below to take a photo');
       if (r.out && (r.out.info || r.out.newer)) {
         drawQuad(r.out.corners, g.w, g.h, '#7bd389');
