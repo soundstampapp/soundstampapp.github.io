@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="uk" data-uk="Зчитати мітку" data-en="Read a mark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sound Stamp — Зчитати мітку</title>
+<meta name="claude:search" content="Read a Sound Stamp mark in the browser with the phone camera or a photo: shows the caption, length and type of the sound stored in the mark. Everything runs on the device.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#141310;--ink:#f3ead7;--soft:#b9b0a0;--coral:#e2603f;--line:#33302a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Inter,system-ui,-apple-system,sans-serif}
+a{color:var(--coral)}
+[lang=en] .uk,[lang=uk] .en{display:none}
+main{max-width:760px;margin:0 auto;padding:0 max(5vw,16px) 56px}
+h1{font-size:clamp(32px,5vw,44px);line-height:1.08;margin:40px 0 6px}
+h2{font-size:21px;margin:34px 0 8px}
+p,li{color:var(--soft)} strong{color:var(--ink)}
+.date{font-size:15px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-inline:max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;padding-inline:max(5vw,16px);background:rgba(20,19,16,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:12px 0;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:13px;font-family:Inter,sans-serif;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);text-decoration:none;font-size:14px}
+.logo img{width:42px;height:42px;display:block}
+.links{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap;font-size:15px}
+.links a{color:var(--soft);text-decoration:none}.links a:hover{color:var(--ink)}
+#lang{background:none;border:1px solid var(--line);color:var(--ink);border-radius:20px;padding:8px 14px;font:600 14px Inter,sans-serif;min-height:40px;cursor:pointer}
+@media(max-width:720px){.links{display:none}#lang{margin-left:auto}}
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;font-size:15px;color:var(--soft)}
+footer a{color:var(--soft)}
+footer .r{margin-left:auto}
+footer .fl{display:flex;flex-wrap:wrap;gap:10px 24px}
+footer a:not(.logo){text-underline-offset:3px;text-decoration-color:rgba(243,234,215,.35)}
+@media(max-width:720px){footer .wrap{flex-direction:column;align-items:flex-start;gap:18px}footer .r{margin-left:0}footer .logo{margin-bottom:4px}footer.band{padding-bottom:calc(44px + env(safe-area-inset-bottom))!important}}
+
+.lead{font-size:18px}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 8px}
+.btn{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:14px;padding:14px 20px;font:700 16px Inter,sans-serif;cursor:pointer;min-height:52px;text-decoration:none}
+.btn.p{background:var(--coral);color:#fff}.btn.s{background:#26231e;color:var(--ink);border:1px solid var(--line)}
+.btn svg{width:22px;height:22px}
+#cam{display:none;position:relative;margin:20px 0;border-radius:18px;overflow:hidden;background:#000;max-width:520px}
+#cam.on{display:block}
+#cam video{width:100%;display:block}
+#cam canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#cam .bar{position:absolute;left:0;right:0;bottom:0;display:flex;gap:10px;justify-content:center;align-items:center;padding:14px;background:linear-gradient(transparent,rgba(0,0,0,.7))}
+#cam .hint{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.6);color:#fff;border-radius:20px;padding:6px 14px;font-size:14px;white-space:nowrap}
+.shot{width:64px;height:64px;border-radius:50%;border:4px solid #fff;background:rgba(255,255,255,.25);cursor:pointer}
+#res{display:none;margin:22px 0;padding:22px;border-radius:18px;background:#1d1b17;border:1px solid var(--line)}
+#res.on{display:block}
+#res h2{margin:0 0 10px;display:flex;align-items:center;gap:10px}
+#res.ok h2{color:#7bd389}#res.bad h2{color:var(--coral)}
+#res dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:14px 0;font-size:16px}
+#res dt{color:var(--soft)}#res dd{margin:0;color:var(--ink);font-weight:600}
+#res .pic{position:relative;max-width:360px;margin-top:14px}
+#res .pic img{width:100%;display:block;border-radius:10px}
+#res .pic canvas{position:absolute;inset:0;width:100%;height:100%}
+#res ul{margin:8px 0 0;padding-left:20px}
+.tech{font-size:13px;color:#7d766a;margin-top:12px;word-break:break-word}
+.note{font-size:15px}
+</style>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="icon" href="icon.png" type="image/png" sizes="128x128">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="./"><img src="logo.svg" alt="">Sound Stamp</a>
+  <div class="links">
+    <a href="./#how"><span class="uk">Як це працює</span><span class="en">How it works</span></a>
+    <a href="./#uses"><span class="uk">Для чого</span><span class="en">Ideas</span></a>
+    <a href="./#print"><span class="uk">Друк</span><span class="en">Printing</span></a>
+    <a href="./#faq"><span class="uk">Питання</span><span class="en">Questions</span></a>
+    <a href="scan"><span class="uk">Зчитати мітку</span><span class="en">Read a mark</span></a>
+  </div>
+  <button id="lang" type="button" aria-label="Мова / Language">EN</button>
+</div></nav>
+<main>
+<h1><span class="uk">Зчитати мітку</span><span class="en">Read a mark</span></h1>
+<p class="lead"><span class="uk">Наведіть камеру телефона на мітку Sound Stamp або виберіть її фото. Сторінка прочитає мітку й покаже, що в ній записано.</span><span class="en">Point your phone camera at a Sound Stamp mark or choose a photo of it. The page reads the mark and shows what it holds.</span></p>
+<p class="note"><span class="uk">Поки що сторінка лише читає мітку, звуку тут ще немає. Послухати можна в застосунку Sound Stamp для iPhone. Усе відбувається на вашому пристрої: фото нікуди не надсилається.</span><span class="en">For now the page only reads the mark, there is no sound here yet. You can listen in the Sound Stamp app for iPhone. Everything happens on your device: the photo is not sent anywhere.</span></p>
+<div class="acts">
+  <button class="btn p" id="startCam" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5h3M17 5h3v3M20 16v3h-3M7 19H4v-3"/><circle cx="12" cy="12" r="3.5"/></svg><span class="uk">Увімкнути камеру</span><span class="en">Turn on the camera</span></button>
+  <label class="btn s" for="file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-8 8"/></svg><span class="uk">Вибрати фото</span><span class="en">Choose a photo</span></label>
+  <input id="file" type="file" accept="image/*" hidden>
+</div>
+<div id="cam">
+  <video id="video" playsinline muted></video>
+  <canvas id="overlay"></canvas>
+  <div class="hint" id="hint"><span class="uk">Наведіть на мітку</span><span class="en">Point at a mark</span></div>
+  <div class="bar">
+    <button class="shot" id="shot" type="button" aria-label="Зняти / Capture"></button>
+    <button class="btn s" id="stopCam" type="button" style="position:absolute;right:14px;min-height:40px;padding:8px 14px"><span class="uk">Закрити</span><span class="en">Close</span></button>
+  </div>
+</div>
+<div id="res" aria-live="polite"></div>
+<h2><span class="uk">Поради</span><span class="en">Tips</span></h2>
+<ul>
+  <li><span class="uk">Уся мітка з чотирма кутовими колами має бути в кадрі.</span><span class="en">Keep the whole mark, all four corner circles, in the frame.</span></li>
+  <li><span class="uk">Рівне світло без відблисків; тримайте телефон рівно над міткою.</span><span class="en">Even light without glare; hold the phone straight above the mark.</span></li>
+  <li><span class="uk">Якщо камера не фокусується зблизька, відсуньте телефон далі: мітка може займати лише частину кадру.</span><span class="en">If the camera won't focus up close, move the phone back: the mark may fill just part of the frame.</span></li>
+</ul>
+</main>
+<footer class="band" style="padding-block:28px"><div class="wrap">
+  <a class="logo" href="./"><img src="logo.svg" alt="">Sound Stamp</a>
+  <span class="fl"><a href="privacy"><span class="uk">Конфіденційність</span><span class="en">Privacy</span></a>
+  <a href="terms"><span class="uk">Умови використання</span><span class="en">Terms of use</span></a></span>
+  <span class="r"><span class="uk">Зв’язок:</span><span class="en">Contact:</span> <a href="mailto:app.soundstamp@gmail.com">app.soundstamp@gmail.com</a></span>
+  <span>© 2026 Sound Stamp</span>
+</div></footer>
+<script src="lang.js"></script>
+<script src="reader.js"></script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const L = () => document.documentElement.lang === 'en' ? 'en' : 'uk';
+  const T = (uk, en) => L() === 'en' ? en : uk;
+  const worker = new Worker('scan-worker.js');
+  let busy = false, nextId = 1, pending = {};
+  worker.onmessage = e => { const cb = pending[e.data.id]; delete pending[e.data.id]; busy = false; cb && cb(e.data); };
+  function run(gray, w, h, quick) {
+    return new Promise(res => { const id = nextId++; pending[id] = res; busy = true; worker.postMessage({ id, gray: gray.buffer, w, h, quick }, [gray.buffer]); });
+  }
+  function grayFrom(src, sw, sh, maxSide) {
+    const s = Math.min(1, maxSide / Math.max(sw, sh)), w = Math.round(sw * s), h = Math.round(sh * s);
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    const ctx = c.getContext('2d', { willReadFrequently: true });
+    ctx.drawImage(src, 0, 0, w, h);
+    return { gray: SoundStampReader.toGray(ctx.getImageData(0, 0, w, h).data, w, h), w, h, canvas: c };
+  }
+  const fmtSec = s => s == null ? '—' : (Math.round(s * 10) / 10).toLocaleString(L()) + T(' с', ' s');
+  function show(r, picCanvas, w, h, source) {
+    const box = $('res'); box.className = 'on ' + (r.out && r.out.info ? 'ok' : 'bad');
+    const tech = `${source} · ${w}×${h} · ${r.ms} ms · ${navigator.userAgent}`;
+    if (r.out && r.out.newer) {
+      box.innerHTML = `<h2>${T('Мітку зроблено в новішій версії', 'Made with a newer version')}</h2><p>${T('Ця сторінка ще не знає такого формату. Спробуйте пізніше.', 'This page does not know this format yet. Try again later.')}</p>`;
+      return;
+    }
+    if (!r.out) {
+      box.innerHTML = `<h2>✕ ${T('Не вдалося прочитати', 'Could not read the mark')}</h2>
+        <ul><li>${T('Перевірте, що в кадрі вся мітка з чотирма кутовими колами.', 'Make sure the whole mark with all four corner circles is in the frame.')}</li>
+        <li>${T('Більше світла, без відблисків і розмиття.', 'More light, no glare or blur.')}</li></ul><p class="tech">${tech}</p>`;
+      return;
+    }
+    const i = r.out.info;
+    const kind = i.voice ? T('Голос', 'Voice') : T('Музика і звуки', 'Music and sounds');
+    box.innerHTML = `<h2>✓ ${T('Мітку прочитано', 'Mark read')}</h2>
+      <dl><dt>${T('Підпис', 'Caption')}</dt><dd></dd>
+      <dt>${T('Що в мітці', 'Contents')}</dt><dd>${kind} · ${i.codec} ${i.kbps} ${T('кбіт/с', 'kbit/s')}</dd>
+      <dt>${T('Тривалість', 'Length')}</dt><dd>${i.locked ? '🔒 ' + T('з паролем', 'with a password') : fmtSec(i.seconds)}</dd>
+      <dt>${T('Вигляд', 'Layout')}</dt><dd>${i.layout === 'ring' ? T('з кільцем', 'with the ring') : T('без кільця', 'without the ring')}</dd>
+      ${i.recorded ? `<dt>${T('Записано', 'Recorded')}</dt><dd>${new Date(i.recorded).toLocaleString(L(), { timeZone: 'UTC', dateStyle: 'medium', timeStyle: 'short' })}</dd>` : ''}</dl>
+      <p class="note">${T('Послухати можна в застосунку Sound Stamp для iPhone.', 'Listen in the Sound Stamp app for iPhone.')}</p>
+      <div class="pic"></div><p class="tech">${tech}</p>`;
+    box.querySelector('dd').textContent = i.title || '—';
+    if (picCanvas) {
+      const pic = box.querySelector('.pic');
+      const img = new Image(); img.src = picCanvas.toDataURL('image/jpeg', 0.8); img.alt = '';
+      const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+      const c = cv.getContext('2d'); c.strokeStyle = '#7bd389'; c.lineWidth = Math.max(3, w / 160);
+      c.beginPath(); r.out.corners.forEach(([x, y], k) => k ? c.lineTo(x, y) : c.moveTo(x, y)); c.closePath(); c.stroke();
+      pic.append(img, cv);
+    }
+    box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  // photo
+  $('file').addEventListener('change', async e => {
+    const f = e.target.files[0]; if (!f) return;
+    const box = $('res'); box.className = 'on'; box.innerHTML = `<p>${T('Читаю…', 'Reading…')}</p>`;
+    const bmp = await createImageBitmap(f, { imageOrientation: 'from-image' }).catch(() => null);
+    if (!bmp) { box.innerHTML = `<p>${T('Не вдалося відкрити фото.', 'Could not open the photo.')}</p>`; return; }
+    const g = grayFrom(bmp, bmp.width, bmp.height, 2400);
+    const r = await run(g.gray, g.w, g.h, false);
+    show(r, g.canvas, g.w, g.h, T('фото', 'photo'));
+    e.target.value = '';
+  });
+
+  // camera
+  let stream = null, loop = null, stopped = true;
+  const video = $('video'), ov = $('overlay');
+  async function startCam() {
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } } });
+    } catch (x) {
+      const box = $('res'); box.className = 'on bad';
+      box.innerHTML = `<h2>${T('Немає доступу до камери', 'No camera access')}</h2><p>${T('Дозвольте доступ до камери в налаштуваннях браузера або виберіть фото.', 'Allow camera access in the browser settings, or choose a photo.')}</p><p class="tech">${x}</p>`;
+      return;
+    }
+    video.srcObject = stream; await video.play();
+    $('cam').classList.add('on'); $('res').className = ''; stopped = false;
+    $('cam').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    tick();
+  }
+  function stopCam() {
+    stopped = true; clearTimeout(loop);
+    if (stream) stream.getTracks().forEach(t => t.stop());
+    stream = null; $('cam').classList.remove('on');
+  }
+  function drawQuad(corners, w, h, color) {
+    ov.width = w; ov.height = h; const c = ov.getContext('2d'); c.clearRect(0, 0, w, h);
+    if (!corners) return;
+    c.strokeStyle = color; c.lineWidth = Math.max(4, w / 120); c.lineJoin = 'round';
+    c.beginPath(); corners.forEach(([x, y], k) => k ? c.lineTo(x, y) : c.moveTo(x, y)); c.closePath(); c.stroke();
+  }
+  async function tick() {
+    if (stopped) return;
+    if (!busy && video.videoWidth) {
+      const g = grayFrom(video, video.videoWidth, video.videoHeight, 1920);
+      const r = await run(g.gray, g.w, g.h, true);
+      if (stopped) return;
+      if (r.out && (r.out.info || r.out.newer)) {
+        drawQuad(r.out.corners, g.w, g.h, '#7bd389');
+        if (navigator.vibrate) navigator.vibrate(40);
+        stopCam(); show(r, g.canvas, g.w, g.h, T('камера', 'camera'));
+        return;
+      }
+    }
+    loop = setTimeout(tick, 120);
+  }
+  $('startCam').addEventListener('click', startCam);
+  $('stopCam').addEventListener('click', stopCam);
+  $('shot').addEventListener('click', async () => {
+    if (!video.videoWidth) return;
+    const g = grayFrom(video, video.videoWidth, video.videoHeight, 2400);
+    stopCam();
+    const box = $('res'); box.className = 'on'; box.innerHTML = `<p>${T('Читаю…', 'Reading…')}</p>`;
+    const wait = () => new Promise(r => { const t = setInterval(() => { if (!busy) { clearInterval(t); r(); } }, 30); });
+    await wait();
+    const r = await run(g.gray, g.w, g.h, false);
+    show(r, g.canvas, g.w, g.h, T('знімок', 'shot'));
+  });
+})();
+</script>
+</body>
+</html>
