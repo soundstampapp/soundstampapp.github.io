@@ -43,7 +43,7 @@ footer a:not(.logo){text-underline-offset:3px;text-decoration-color:rgba(243,234
 .btn svg{width:22px;height:22px}
 #cam{display:none;position:relative;margin:20px auto;border-radius:18px;overflow:hidden;background:#000;width:100%;max-width:520px;aspect-ratio:3/4;max-height:72vh}
 #cam.on{display:block}
-#cam video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+#cam video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:opacity .2s}
 #cam canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #cam .bar{position:absolute;left:0;right:0;bottom:0;display:flex;gap:10px;justify-content:center;align-items:center;padding:14px;background:linear-gradient(transparent,rgba(0,0,0,.7))}
 #cam .diag{position:absolute;top:48px;left:50%;transform:translateX(-50%);color:rgba(255,255,255,.75);font-size:12px;white-space:nowrap;text-shadow:0 1px 2px #000}
@@ -208,7 +208,10 @@ footer a:not(.logo){text-underline-offset:3px;text-decoration-color:rgba(243,234
     v.id = 'video'; v.muted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('muted', '');
     video.replaceWith(v); video = v;
     $('cam').classList.add('on'); $('res').className = ''; $('diag').textContent = ''; stopped = false;
+    video.style.opacity = '0';   // hidden until Safari has laid the picture out at full size
     video.srcObject = stream; await video.play().catch(() => {});
+    const reveal = () => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(() => { if (video === v) video.style.opacity = '1'; }, 120)));
+    if (video.videoWidth) reveal(); else video.addEventListener('loadedmetadata', reveal, { once: true });
     $('cam').scrollIntoView({ behavior: 'smooth', block: 'center' });
     drawQuad(null, 1, 1);
     tick();
