@@ -47,6 +47,7 @@ footer a:not(.logo){text-underline-offset:3px;text-decoration-color:rgba(243,234
 #cam canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #cam .bar{position:absolute;left:0;right:0;bottom:0;display:flex;gap:10px;justify-content:center;align-items:center;padding:14px;background:linear-gradient(transparent,rgba(0,0,0,.7))}
 #cam .diag{position:absolute;top:48px;left:50%;transform:translateX(-50%);color:rgba(255,255,255,.75);font-size:12px;white-space:nowrap;text-shadow:0 1px 2px #000}
+#cam .slow{position:absolute;left:50%;bottom:92px;transform:translateX(-50%);background:rgba(0,0,0,.6);color:#fff;border-radius:14px;padding:6px 12px;font-size:13px;max-width:88%;text-align:center;width:max-content}
 #cam .hint{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.6);color:#fff;border-radius:20px;padding:6px 14px;font-size:15px;font-weight:600;max-width:88%;text-align:center;width:max-content}
 .shot{width:64px;height:64px;border-radius:50%;border:4px solid #fff;background:rgba(255,255,255,.25);cursor:pointer}.shot:disabled{opacity:.35;cursor:default}
 #res{display:none;margin:22px 0;padding:22px;border-radius:18px;background:#1d1b17;border:1px solid var(--line)}
@@ -107,6 +108,7 @@ footer a:not(.logo){text-underline-offset:3px;text-decoration-color:rgba(243,234
   <canvas id="overlay"></canvas>
   <div class="hint" id="hint"><span class="uk">Наведіть на мітку</span><span class="en">Point at a mark</span></div>
   <div class="diag" id="diag"></div>
+  <div class="slow" id="slowNote" hidden><span class="uk">Телефон не з найшвидших — читання може тривати до хвилини</span><span class="en">This phone isn't the fastest — reading can take up to a minute</span></div>
   <div class="bar">
     <button class="shot" id="shot" type="button" aria-label="Зняти / Capture"></button>
     <button class="btn s" id="stopCam" type="button" style="position:absolute;right:14px;min-height:40px;padding:8px 14px"><span class="uk">Закрити</span><span class="en">Close</span></button>
@@ -117,6 +119,7 @@ footer a:not(.logo){text-underline-offset:3px;text-decoration-color:rgba(243,234
 <ul>
   <li><span class="uk">Уся мітка з чотирма кутовими колами має бути в кадрі.</span><span class="en">Keep the whole mark, all four corner circles, in the frame.</span></li>
   <li><span class="uk">Рівне світло без відблисків; тримайте телефон рівно над міткою.</span><span class="en">Even light without glare; hold the phone straight above the mark.</span></li>
+  <li><span class="uk">Найшвидше читає на сучасних телефонах. На моделях, яким 5 і більше років, прочитати мітку може тривати до хвилини, а підготувати голос — ще кілька десятків секунд. Найкраще мітки читає застосунок Sound Stamp.</span><span class="en">Recent phones read fastest. On models five or more years old, reading a mark can take up to a minute, and preparing the voice a few dozen seconds more. The Sound Stamp app reads marks best.</span></li>
   <li><span class="uk">Якщо камера не фокусується зблизька, відсуньте телефон далі або наблизьте камерою: мітка може займати лише частину кадру.</span><span class="en">If the camera won't focus up close, move the phone back or zoom in: the mark may fill just part of the frame.</span></li>
 </ul>
 </main>
@@ -125,14 +128,14 @@ footer a:not(.logo){text-underline-offset:3px;text-decoration-color:rgba(243,234
   <span class="fl"><a href="privacy"><span class="uk">Конфіденційність</span><span class="en">Privacy</span></a>
   <a href="terms"><span class="uk">Умови використання</span><span class="en">Terms of use</span></a></span>
   <span class="r"><span class="uk">Зв’язок:</span><span class="en">Contact:</span> <a href="mailto:app.soundstamp@gmail.com">app.soundstamp@gmail.com</a></span>
-  <span>© 2026 Sound Stamp</span> <span class="ver" style="opacity:.5;font-size:12px">v2026-12-30 14:45</span>
+  <span>© 2026 Sound Stamp</span> <span class="ver" style="opacity:.5;font-size:12px">v2026-12-30 15:00</span>
 </div></footer>
 <script src="lang.js"></script>
-<script src="reader.js?v=20261230-1445"></script>
-<script src="audio.js?v=20261230-1445"></script>
+<script src="reader.js?v=20261230-1500"></script>
+<script src="audio.js?v=20261230-1500"></script>
 <script>
 (() => {
-  const V = '?v=20261230-1445';   // bump with every update so phones don't keep old scripts from the cache
+  const V = '?v=20261230-1500';   // bump with every update so phones don't keep old scripts from the cache
   const $ = id => document.getElementById(id);
   const L = () => document.documentElement.lang === 'en' ? 'en' : 'uk';
   const T = (uk, en) => L() === 'en' ? en : uk;
@@ -230,7 +233,7 @@ footer a:not(.logo){text-underline-offset:3px;text-decoration-color:rgba(243,234
       playing = true; btn.innerHTML = STOP();
       try {
         if (p.codec === SoundStampAudio.CODEC_LYRA && !p.locked) msg(T('Готую голос…', 'Preparing the voice…'));
-        const dur = await player.play(p, packets, { workerUrl: 'lyra-worker.js' + V, modelBase: '', onprogress: n => msg(T('Готую голос… ', 'Preparing the voice… ') + n + '%') });
+        const dur = await player.play(p, packets, { workerUrl: 'lyra-worker.js' + V, modelBase: '', onprogress: (n, slow) => msg((slow ? T('Телефон не з найшвидших — готую голос наперед… ', 'This phone isn’t the fastest — preparing the whole voice first… ') : T('Готую голос… ', 'Preparing the voice… ')) + n + '%') });
         if (!playing) return;
         const st = player.ctx ? player.ctx.state : '?';
         msg(st === 'running' ? `🔊 ${T('Грає', 'Playing')} · ${fmtSec(dur)}` : `${T('Браузер не вмикає звук', 'The browser keeps the sound off')} (${st})`, st !== 'running');
@@ -359,7 +362,8 @@ footer a:not(.logo){text-underline-offset:3px;text-decoration-color:rgba(243,234
     reading: ['Знімок є — можна опустити телефон. Читаю…', 'Got the picture — you can lower the phone. Reading…'],
     again: ['Не вийшло — тримайте ще трохи', 'Not yet — keep holding'],
   };
-  let lastHint = '', prevQuad = null, steady = 0, reads = 0;
+  let lastHint = '', prevQuad = null, steady = 0, reads = 0, guideMs = 0;
+  const SLOW_MS = 250;   // finding the mark on a small frame takes ~30–130 ms on a recent phone or computer
   function setHint(k) { if (k !== lastHint) { lastHint = k; $('hint').textContent = T(...HINTS[k]); } }
   const STEADY = 2;   // frames in a row with the mark right and not moving
   async function tick() {
@@ -369,6 +373,7 @@ footer a:not(.logo){text-underline-offset:3px;text-decoration-color:rgba(243,234
       const r = await run(g.gray, g.w, g.h, false, true);
       if (stopped) return;
       tries++;
+      if (tries <= 5) { guideMs += r.ms; if (tries === 5 && guideMs / 5 > SLOW_MS) $('slowNote').hidden = false; }
       const o = r.out || { hint: 'none' };
       let moved = 1;
       if (o.found && prevQuad) moved = Math.max(...o.quad.map((p, i) => Math.hypot(p[0] - prevQuad[i][0], p[1] - prevQuad[i][1]))) / Math.min(g.w, g.h);
@@ -420,7 +425,7 @@ footer a:not(.logo){text-underline-offset:3px;text-decoration-color:rgba(243,234
     loop = setTimeout(tick, 300);
   }
   if (LIVE_CAMERA) $('startCam').hidden = false; else $('startCam').hidden = true;
-  $('startCam').addEventListener('click', () => { reads = 0; lastHint = ''; prevQuad = null; steady = 0; startCam(); });
+  $('startCam').addEventListener('click', () => { guideMs = 0; $('slowNote').hidden = true; reads = 0; lastHint = ''; prevQuad = null; steady = 0; startCam(); });
   $('stopCam').addEventListener('click', () => { session++; stopCam(); });
   $('shot').addEventListener('click', async () => {
     if (!video.videoWidth || reading) return;

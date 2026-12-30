@@ -163,7 +163,7 @@
                   const r = (m.ms / 1000) / (m.chunk.length / 16000);
                   if (r > 0.5) need = total;
                 }
-                if (buffered < need && buffered < total) { if (opts.onprogress) opts.onprogress(Math.min(99, Math.round(100 * buffered / need))); return; }
+                if (buffered < need && buffered < total) { if (opts.onprogress) opts.onprogress(Math.min(99, Math.round(100 * buffered / need)), need >= total); return; }
                 begin();
               }
               else last = schedule(m.chunk);
