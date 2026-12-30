@@ -8,12 +8,12 @@ self.onmessage = async e => {
     decoder.graph.reset();
     const N = 25, FRAME = self.SoundStampLyra.FRAME;
     for (let i = 0; i < frames.length; i += N) {
-      const part = frames.slice(i, i + N), chunk = new Float32Array(part.length * FRAME);
+      const part = frames.slice(i, i + N), chunk = new Float32Array(part.length * FRAME), t0 = performance.now();
       part.forEach((f, k) => {
         const y = decoder.decodeFrame(f);
         for (let j = 0; j < FRAME; j++) chunk[k * FRAME + j] = Math.max(-1, Math.min(1, y[j]));
       });
-      self.postMessage({ chunk }, [chunk.buffer]);
+      self.postMessage({ chunk, ms: performance.now() - t0 }, [chunk.buffer]);
     }
     self.postMessage({ done: true });
   } catch (x) { self.postMessage({ error: String(x) }); }

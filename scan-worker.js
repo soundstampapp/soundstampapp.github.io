@@ -1,7 +1,7 @@
 // Decodes off the main thread so the camera preview stays smooth.
 importScripts('reader.js');
 self.onmessage = e => {
-  const { id, gray, w, h, quick, guide } = e.data;
+  const { id, gray, w, h, quick, guide, lensK } = e.data;
   const t0 = performance.now();
   if (guide) {   // live camera: where is the mark and what to fix
     let out = null, err = null;
@@ -10,7 +10,7 @@ self.onmessage = e => {
     return;
   }
   let res = null, err = null;
-  try { res = self.SoundStampReader.readMark(new Uint8Array(gray), w, h, { noMesh: !!quick }); } catch (x) { err = String(x); }
+  try { res = self.SoundStampReader.readMark(new Uint8Array(gray), w, h, { noMesh: !!quick, lensK }); } catch (x) { err = String(x); }
   let out = null;
   if (res && res.newer) out = { newer: true };
   else if (res) {

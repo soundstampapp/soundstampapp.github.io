@@ -696,7 +696,7 @@ function orderQuad(q) {
 // ---------------- Live guidance ----------------
 // For the live camera: find the mark on a small frame (a few ms), confirm it by its corner circles and say
 // what to fix before a photo is worth reading. Sizes are relative to the frame's short side.
-const GUIDE = { minSide: 0.45, maxSide: 0.8, edge: 0.03, center: 0.12, tilt: 0.12, dark: 70 };
+const GUIDE = { minSide: 0.45, maxSide: 0.88, edge: 0.02, center: 0.12, tilt: 0.12, dark: 70 };
 function guide(gray, w, h) {
   const g = new Gray(gray, w, h);
   for (const q of findQuads(g, 320)) {
@@ -754,13 +754,12 @@ function readMark(gray, w, h, opts = {}) {
   const g = new Gray(gray, w, h);
   const quads = opts.quads || findQuads(g);
   if (!quads.length) return null;
-  let p = decode(g, quads, opts);
-  if (!p && opts.lens !== false) {
-    for (const k of LENS_K) {
-      const gu = undistort(g, k);
-      p = decode(gu, quads.map(q => q.map(pt => undistortPoint(g, k, pt))), opts);
-      if (p) { p.lens = k; break; }
-    }
+  // Without a lens fix first, then with it. opts.lensK picks the variants (the page runs them in parallel workers).
+  const ks = opts.lensK || (opts.lens === false ? [0] : [0, ...LENS_K]);
+  let p = null;
+  for (const k of ks) {
+    p = k ? decode(undistort(g, k), quads.map(q => q.map(pt => undistortPoint(g, k, pt))), opts) : decode(g, quads, opts);
+    if (p) { p.lens = k; break; }
   }
   if (!p) return null;
   if (p.newer) return { newer: true };
