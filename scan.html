@@ -38,7 +38,15 @@ footer a:not(.logo){text-underline-offset:3px;text-decoration-color:rgba(243,234
 @media(max-width:720px){footer .wrap{flex-direction:column;align-items:flex-start;gap:18px}footer .r{margin-left:0}footer .logo{margin-bottom:4px}footer.band{padding-bottom:calc(44px + env(safe-area-inset-bottom))!important}}
 
 .lead{font-size:18px}
-.acts{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 8px}
+.acts{display:flex;justify-content:space-between;gap:clamp(12px,4vw,32px);margin:30px 0 10px}
+/* Three round buttons across the width: Photo · Scan (coral, live camera) · Gallery */
+.rb{flex:1 1 0;max-width:190px;aspect-ratio:1;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(4px,1.4vw,10px);
+  background:#26231e;color:var(--ink);border:1px solid var(--line);font:700 clamp(14px,3.8vw,17px) Inter,sans-serif;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;transition:transform .12s,background .15s;padding:0}
+.rb svg{width:34%;height:auto}
+.rb:hover{background:#2f2b25}.rb:active{transform:scale(.96)}
+.rb.p{background:var(--coral);color:#fff;border-color:var(--coral)}.rb.p:hover{background:#ea6d4b}
+.rb:focus-visible{outline:3px solid rgba(226,96,63,.6);outline-offset:3px}
 .btn{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:14px;padding:14px 20px;font:700 16px Inter,sans-serif;cursor:pointer;min-height:52px;text-decoration:none}
 .btn.p{background:var(--coral);color:#fff}.btn.s{background:#26231e;color:var(--ink);border:1px solid var(--line)}
 .btn svg{width:22px;height:22px}
@@ -98,10 +106,10 @@ footer a:not(.logo){text-underline-offset:3px;text-decoration-color:rgba(243,234
 <p class="lead"><span class="uk">Наведіть камеру на мітку Sound Stamp, сфотографуйте її або виберіть фото — і послухайте, що в ній записано.</span><span class="en">Point the camera at a Sound Stamp, take a photo or choose one — and hear what it holds.</span></p>
 <p class="note"><span class="uk">Усе відбувається на вашому пристрої: фото й пароль нікуди не надсилаються. Зробити власну мітку можна в застосунку Sound Stamp для iPhone.</span><span class="en">Everything happens on your device: the photo and the password are not sent anywhere. To make your own stamp, use the Sound Stamp app for iPhone.</span></p>
 <div class="acts">
-  <button class="btn p" id="startCam" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5h3M17 5h3v3M20 16v3h-3M7 19H4v-3"/><circle cx="12" cy="12" r="3.5"/></svg><span class="uk">Навести камеру</span><span class="en">Point the camera</span></button>
-  <label class="btn s" for="photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span class="uk">Сфотографувати мітку</span><span class="en">Take a photo of the stamp</span></label>
+  <label class="rb" for="photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span class="uk">Фото</span><span class="en">Photo</span></label>
   <input id="photo" type="file" accept="image/*" capture="environment" hidden>
-  <label class="btn s" for="file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-8 8"/></svg><span class="uk">Вибрати з галереї</span><span class="en">Choose from the gallery</span></label>
+  <button class="rb p" id="startCam" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5h3M17 5h3v3M20 16v3h-3M7 19H4v-3"/><circle cx="12" cy="12" r="3.5"/></svg><span class="uk">Зчитати</span><span class="en">Scan</span></button>
+  <label class="rb" for="file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-8 8"/></svg><span class="uk">Галерея</span><span class="en">Gallery</span></label>
   <input id="file" type="file" accept="image/*" hidden>
 </div>
 <div id="cam">
@@ -130,14 +138,14 @@ footer a:not(.logo){text-underline-offset:3px;text-decoration-color:rgba(243,234
   <a href="terms"><span class="uk">Умови використання</span><span class="en">Terms of use</span></a>
   <a href="licenses"><span class="uk">Ліцензії</span><span class="en">Licenses</span></a></span>
   <span class="r"><span class="uk">Зв’язок:</span><span class="en">Contact:</span> <a href="mailto:app.soundstamp@gmail.com">app.soundstamp@gmail.com</a></span>
-  <span>© 2026 Sound Stamp</span> <span class="ver" style="opacity:.5;font-size:12px">v2026-12-31 11:30</span>
+  <span>© 2026 Sound Stamp</span> <span class="ver" style="opacity:.5;font-size:12px">v2026-12-31 15:00</span>
 </div></footer>
 <script src="lang.js"></script>
-<script src="reader.js?v=20261231-1130"></script>
-<script src="audio.js?v=20261231-1130"></script>
+<script src="reader.js?v=20261231-1500"></script>
+<script src="audio.js?v=20261231-1500"></script>
 <script>
 (() => {
-  const V = '?v=20261231-1130';   // bump with every update so phones don't keep old scripts from the cache
+  const V = '?v=20261231-1500';   // bump with every update so phones don't keep old scripts from the cache
   const $ = id => document.getElementById(id);
   const L = () => document.documentElement.lang === 'en' ? 'en' : 'uk';
   const T = (uk, en) => L() === 'en' ? en : uk;
@@ -426,7 +434,7 @@ footer a:not(.logo){text-underline-offset:3px;text-decoration-color:rgba(243,234
     if (manual) { stopCam(); show(r, g.canvas, g.w, g.h, source); return; }
     video.play().catch(() => {});
     setHint('again');
-    if (reads === 3) $('hint').textContent = T('Не читає? Спробуйте «Сфотографувати мітку»', 'Not reading? Try “Take a photo of the stamp”');
+    if (reads === 3) $('hint').textContent = T('Не читає? Спробуйте кнопку «Фото»', 'Not reading? Try the “Photo” button');
     loop = setTimeout(tick, 300);
   }
   if (LIVE_CAMERA) $('startCam').hidden = false; else $('startCam').hidden = true;
