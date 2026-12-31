@@ -696,7 +696,7 @@ function orderQuad(q) {
 // ---------------- Live guidance ----------------
 // For the live camera: find the mark on a small frame (a few ms), confirm it by its corner circles and say
 // what to fix before a photo is worth reading. Sizes are relative to the frame's short side.
-const GUIDE = { minSide: 0.45, maxSide: 0.88, edge: 0.02, center: 0.12, tilt: 0.12, dark: 70 };
+const GUIDE = { minSide: 0.6, maxSide: 0.97, edge: 0.01, center: 0.12, tilt: 0.12, dark: 70 };
 function guide(gray, w, h) {
   const g = new Gray(gray, w, h);
   for (const q of findQuads(g, 320)) {

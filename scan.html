@@ -130,14 +130,14 @@ footer a:not(.logo){text-underline-offset:3px;text-decoration-color:rgba(243,234
   <a href="terms"><span class="uk">Умови використання</span><span class="en">Terms of use</span></a>
   <a href="licenses"><span class="uk">Ліцензії</span><span class="en">Licenses</span></a></span>
   <span class="r"><span class="uk">Зв’язок:</span><span class="en">Contact:</span> <a href="mailto:app.soundstamp@gmail.com">app.soundstamp@gmail.com</a></span>
-  <span>© 2026 Sound Stamp</span> <span class="ver" style="opacity:.5;font-size:12px">v2026-12-30 18:00</span>
+  <span>© 2026 Sound Stamp</span> <span class="ver" style="opacity:.5;font-size:12px">v2026-12-31 11:10</span>
 </div></footer>
 <script src="lang.js"></script>
-<script src="reader.js?v=20261230-1500"></script>
-<script src="audio.js?v=20261230-1500"></script>
+<script src="reader.js?v=20261231-1110"></script>
+<script src="audio.js?v=20261231-1110"></script>
 <script>
 (() => {
-  const V = '?v=20261230-1500';   // bump with every update so phones don't keep old scripts from the cache
+  const V = '?v=20261231-1110';   // bump with every update so phones don't keep old scripts from the cache
   const $ = id => document.getElementById(id);
   const L = () => document.documentElement.lang === 'en' ? 'en' : 'uk';
   const T = (uk, en) => L() === 'en' ? en : uk;
@@ -339,7 +339,7 @@ footer a:not(.logo){text-underline-offset:3px;text-decoration-color:rgba(243,234
     const s = Math.max(bw / vw, bh / vh), cw = Math.min(vw, bw / s), ch = Math.min(vh, bh / s);
     return [(vw - cw) / 2, (vh - ch) / 2, cw, ch];
   }
-  const TARGET = 0.72;   // the dashed square: the size the mark reads best at (relative to the short side)
+  const TARGET = 0.9;   // the dashed square: big, so dense marks (without the ring) get enough camera pixels
   function drawQuad(corners, w, h, color) {
     const dpr = window.devicePixelRatio || 1, cw = ov.clientWidth, ch = ov.clientHeight;
     ov.width = Math.round(cw * dpr); ov.height = Math.round(ch * dpr);
