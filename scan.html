@@ -130,14 +130,14 @@ footer a:not(.logo){text-underline-offset:3px;text-decoration-color:rgba(243,234
   <a href="terms"><span class="uk">Умови використання</span><span class="en">Terms of use</span></a>
   <a href="licenses"><span class="uk">Ліцензії</span><span class="en">Licenses</span></a></span>
   <span class="r"><span class="uk">Зв’язок:</span><span class="en">Contact:</span> <a href="mailto:app.soundstamp@gmail.com">app.soundstamp@gmail.com</a></span>
-  <span>© 2026 Sound Stamp</span> <span class="ver" style="opacity:.5;font-size:12px">v2026-12-31 11:10</span>
+  <span>© 2026 Sound Stamp</span> <span class="ver" style="opacity:.5;font-size:12px">v2026-12-31 11:30</span>
 </div></footer>
 <script src="lang.js"></script>
-<script src="reader.js?v=20261231-1110"></script>
-<script src="audio.js?v=20261231-1110"></script>
+<script src="reader.js?v=20261231-1130"></script>
+<script src="audio.js?v=20261231-1130"></script>
 <script>
 (() => {
-  const V = '?v=20261231-1110';   // bump with every update so phones don't keep old scripts from the cache
+  const V = '?v=20261231-1130';   // bump with every update so phones don't keep old scripts from the cache
   const $ = id => document.getElementById(id);
   const L = () => document.documentElement.lang === 'en' ? 'en' : 'uk';
   const T = (uk, en) => L() === 'en' ? en : uk;
@@ -364,7 +364,8 @@ footer a:not(.logo){text-underline-offset:3px;text-decoration-color:rgba(243,234
     reading: ['Знімок є — можна опустити телефон. Читаю…', 'Got the picture — you can lower the phone. Reading…'],
     again: ['Не вийшло — тримайте ще трохи', 'Not yet — keep holding'],
   };
-  let lastHint = '', prevQuad = null, steady = 0, reads = 0, guideMs = 0;
+  let lastHint = '', prevQuad = null, steady = 0, reads = 0, guideMs = 0, lastMark = 0;
+  const IDLE_MS = 60000;   // no mark for a minute: the camera goes off to save the battery
   const SLOW_MS = 250;   // finding the mark on a small frame takes ~30–130 ms on a recent phone or computer
   function setHint(k) { if (k !== lastHint) { lastHint = k; $('hint').textContent = T(...HINTS[k]); } }
   const STEADY = 2;   // frames in a row with the mark right and not moving
@@ -380,6 +381,8 @@ footer a:not(.logo){text-underline-offset:3px;text-decoration-color:rgba(243,234
       let moved = 1;
       if (o.found && prevQuad) moved = Math.max(...o.quad.map((p, i) => Math.hypot(p[0] - prevQuad[i][0], p[1] - prevQuad[i][1]))) / Math.min(g.w, g.h);
       prevQuad = o.found ? o.quad : null;
+      if (o.found) lastMark = performance.now();
+      else if (performance.now() - lastMark > IDLE_MS) { idleOff(); return; }
       steady = o.hint === 'ok' && moved < 0.02 ? steady + 1 : 0;
       const hint = o.hint === 'ok' ? 'still' : (lastHint === 'again' && o.hint === 'none' ? 'again' : o.hint);
       setHint(hint);
@@ -427,7 +430,14 @@ footer a:not(.logo){text-underline-offset:3px;text-decoration-color:rgba(243,234
     loop = setTimeout(tick, 300);
   }
   if (LIVE_CAMERA) $('startCam').hidden = false; else $('startCam').hidden = true;
-  $('startCam').addEventListener('click', () => { guideMs = 0; $('slowNote').hidden = true; reads = 0; lastHint = ''; prevQuad = null; steady = 0; startCam(); });
+  function idleOff() {
+    session++; stopCam();
+    const box = $('res'); box.className = 'on';
+    box.innerHTML = `<p>${T('Камеру вимкнено, щоб зберегти заряд.', 'Camera off to save battery.')}</p>
+      <div class="play"><button class="btn p" type="button" id="camAgain">${T('Увімкнути камеру', 'Turn the camera on')}</button></div>`;
+    $('camAgain').addEventListener('click', () => $('startCam').click());
+  }
+  $('startCam').addEventListener('click', () => { lastMark = performance.now(); guideMs = 0; $('slowNote').hidden = true; reads = 0; lastHint = ''; prevQuad = null; steady = 0; startCam(); });
   $('stopCam').addEventListener('click', () => { session++; stopCam(); });
   $('shot').addEventListener('click', async () => {
     if (!video.videoWidth || reading) return;
